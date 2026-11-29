@@ -1,0 +1,141 @@
+#include "..\script_component.hpp"
+/*
+ * Author: Andx
+ * Updates the radio dialog: LCD (layout and fields of the current menu page, see menuHome), knob
+ * positions, knob tooltips, and the battery picture and its button.
+ *
+ * Arguments:
+ * 0: Radio dialog <DISPLAY> (default: the open radio dialog)
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * [findDisplay 17300] call rusr_common_fnc_renderGui
+ *
+ * Public: No
+ */
+
+params [["_display", findDisplay IDD_RADIO, [displayNull]]];
+
+if (isNull _display) exitWith {};
+
+private _radioId = GVAR(currentRadioId);
+private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
+private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
+private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
+// Mode switch: 0 OFF, 1 RX (receive only), 2 RX-TX
+private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
+private _mode = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select _on;
+
+// The dialog's LCD controls, looked up once per dialog (openGui clears the list)
+if (GVAR(lcdControls) isEqualTo []) then {
+    private _dialog = configFile >> getText (GVAR(currentGuiConfig) >> "rusr_dialog") >> "controls";
+    {
+        private _config = _dialog >> ctrlClassName _x;
+        if (getNumber (_config >> "rusr_lcd") == 1) then {
+            private _format = getText (_config >> "rusr_format");
+            GVAR(lcdControls) pushBack [_x, getText (_config >> "rusr_page"), getText (_config >> "rusr_field"), [_format, "%1"] select (_format == ""), getNumber (_config >> "rusr_segment")];
+        };
+    } forEach allControls _display;
+};
+// The home page has its own layout; the other pages share the menu layout
+private _layout = ["menu", "home"] select (GVAR(menuPage) == "home");
+private _fields = createHashMap;
+if (_on) then {
+    _fields = ["render"] call (GVAR(menuPages) get GVAR(menuPage));
+    _fields set ["number", format ["%1/%2", (GVAR(menuOrder) find GVAR(menuPage)) + 1, count GVAR(menuOrder)]];
+    if (GVAR(menuMessage) != "") then {_fields set ["hint", GVAR(menuMessage)]};
+};
+{
+    _x params ["_ctrl", "_page", "_field", "_format", "_segment"];
+    private _shown = _on && {_page == _layout};
+    _ctrl ctrlShow _shown;
+    if (_shown && {_field != ""}) then {
+        private _value = _fields getOrDefault [_field, ""];
+        switch (true) do {
+            case (_segment > 0): {_ctrl ctrlShow (_value >= _segment)};
+            case (ctrlType _ctrl == 8): {_ctrl progressSetPosition _value}; // CT_PROGRESS
+            default {_ctrl ctrlSetText format [_format, _value]};
+        };
+    };
+} forEach GVAR(lcdControls);
+
+// ACRE2's own tooltip texts, so they read (and translate) like on its radios
+(_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", localize "STR_ACRE_sys_radio_ui_CurrentChannel", _channel + 1];
+(_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", localize "STR_ACRE_sys_radio_ui_CurrentVolume", round (_volume * 100), "%"];
+// Knob pictures, one per position (tools/build_models.py gui step). Only radios with a
+// separate power switch have the power controls; displayCtrl returns null otherwise.
+private _knobImages = getText (GVAR(currentGuiConfig) >> "rusr_knobImages");
+if (_knobImages != "") then {
+    {
+        _x params ["_idc", "_knob", "_position"];
+        (_display displayCtrl _idc) ctrlSetText format [_knobImages, _knob, _position];
+    } forEach [
+        [IDC_CHANNEL_PICTURE, "channel", _channel],
+        [IDC_VOLUME_PICTURE, "volume", round (_volume / VOLUME_STEP)],
+        [IDC_POWER_PICTURE, "power", _mode]
+    ];
+};
+// Battery picture (radios whose window shows the battery): shown while a battery is in; changeBattery runs it while animating.
+// The battery button (onBattery) takes the battery out or puts the fullest carried one in.
+private _batteryButton = _display displayCtrl IDC_BATTERY;
+if (!isNull _batteryButton) then {
+    private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
+    if !(GVAR(batteryAnimating)) then {
+        (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
+    };
+    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    _batteryButton ctrlShow _clickable;
+    if (!_clickable) exitWith {};
+    private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "rusr_battery");
+    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "rusr_dialog") >> "rusr_batteryButton") == "slot";
+    _batteryButton ctrlSetTooltip (switch (true) do {
+        case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
+        case (_counts isEqualTo []): {LLSTRING(NoSpareBattery)};
+        case (_charge >= 0): {format [LLSTRING(SwapBattery), selectMax _counts, "%"]};
+        default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};
+    });
+};
+// Antenna connector and GPS socket (onConnector): only for carried radios, a racked one uses the
+// rack's antenna
+private _carried = _radioId in ([player] call FUNC(getCarriedRadios));
+// Antenna and GPS antenna pictures on their connectors while connected. Without the
+// antenna state a radio still has its own antenna (see menuAntenna), without the GPS one none.
+{
+    _x params ["_idc", "_state", "_default"];
+    private _picture = _display displayCtrl _idc;
+    if (isNull _picture) then {continue};
+    private _item = [_radioId, "getState", _state] call acre_sys_data_fnc_dataEvent;
+    _picture ctrlShow (if (isNil "_item") then {_default} else {_item != ""});
+} forEach [[IDC_ANTENNA_PICTURE, "antenna", true], [IDC_GPS_PICTURE, "gpsAntenna", false]];
+private _antennaButton = _display displayCtrl IDC_ANTENNA;
+if (!isNull _antennaButton) then {
+    _antennaButton ctrlShow _carried;
+    if (!_carried) exitWith {};
+    private _fitted = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
+    if (isNil "_fitted") then {_fitted = ""};
+    private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
+    private _spare = (items player) select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "rusr_isAntenna") == 1};
+    _antennaButton ctrlSetTooltip (switch (true) do {
+        case (!isNil "_groundSpike" && {_groundSpike select 0}): {LLSTRING(GroundSpikeConnected)};
+        case (_fitted != ""): {format [LLSTRING(RemoveItem), getText (configFile >> "CfgWeapons" >> _fitted >> "displayName")]};
+        case (_spare isEqualTo []): {LLSTRING(NoSpareAntenna)};
+        default {format [LLSTRING(AttachItem), getText (configFile >> "CfgWeapons" >> (_spare select 0) >> "displayName")]};
+    });
+};
+private _gpsButton = _display displayCtrl IDC_GPS;
+if (!isNull _gpsButton) then {
+    _gpsButton ctrlShow _carried;
+    if (!_carried) exitWith {};
+    private _attached = [_radioId, "getState", "gpsAntenna"] call acre_sys_data_fnc_dataEvent;
+    if (isNil "_attached") then {_attached = ""};
+    private _item = getText (([_radioId] call FUNC(getRadioConfig)) >> "rusr_gpsAntenna");
+    _gpsButton ctrlSetTooltip (switch (true) do {
+        case (_attached != ""): {format [LLSTRING(RemoveItem), getText (configFile >> "CfgWeapons" >> _attached >> "displayName")]};
+        case (_item == "" || {!(_item in (items player))}): {LLSTRING(NoGpsAntenna)};
+        default {format [LLSTRING(AttachItem), getText (configFile >> "CfgWeapons" >> _item >> "displayName")]};
+    });
+};
+(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(ReceiveOnly), LLSTRING(On)] select _mode];

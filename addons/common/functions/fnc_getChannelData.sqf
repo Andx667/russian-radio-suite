@@ -1,0 +1,24 @@
+#include "..\script_component.hpp"
+/*
+ * Author: Andx
+ * Returns the data of one channel. Channels already hold every key ACRE2 reads, so the stored hash is returned as is, except when the transmit power differs (see applyTransmitPower). ACRE2 radio interface.
+ *
+ * Arguments:
+ * 0: Radio ID <STRING>
+ * 1: Event name <STRING>
+ * 2: Event data Channel index, from 0 <NUMBER>
+ * 3: Radio data <HASH>
+ *
+ * Return Value:
+ * Channel data <HASH>, nil for an unknown channel
+ *
+ * Example:
+ * ["acre_rusr_r159_id_1", "getChannelData", nil, _radioData] call rusr_common_fnc_getChannelData
+ *
+ * Public: No
+ */
+
+params ["_radioId", "", "_eventData", "_radioData"];
+
+private _channel = (_radioData getVariable ["channels", []]) param [_eventData];
+[_radioId, _radioData, _eventData, _channel] call FUNC(applyTransmitPower)
