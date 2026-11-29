@@ -6,6 +6,7 @@ extension. Takes one JSON argument after "--" (see run_blender in
 build_models.py).
 """
 
+import itertools
 import json
 import math
 import os
@@ -126,13 +127,19 @@ def key_regions(project):
         boxes = []
         for points in key_islands.get(prefix, []):
             xs, ys = zip(*(project(p) for p in points))
-            box = [min(xs), min(ys), max(xs), max(ys)]
-            for other in boxes:
+            boxes.append([min(xs), min(ys), max(xs), max(ys)])
+        # Merge overlapping boxes until none overlap: a box grown by one merge can reach a part
+        # seen earlier (the R-187P1's keys have two nubs each, which only overlap the key)
+        merged = True
+        while merged:
+            merged = False
+            for a, b in itertools.combinations(range(len(boxes)), 2):
+                box, other = boxes[a], boxes[b]
                 if box[0] < other[2] and other[0] < box[2] and box[1] < other[3] and other[1] < box[3]:
-                    other[:] = [min(box[0], other[0]), min(box[1], other[1]), max(box[2], other[2]), max(box[3], other[3])]
+                    boxes[a] = [min(box[0], other[0]), min(box[1], other[1]), max(box[2], other[2]), max(box[3], other[3])]
+                    del boxes[b]
+                    merged = True
                     break
-            else:
-                boxes.append(box)
         if grid == "dpad":
             if len(boxes) != 1:
                 raise RuntimeError(f"Expected one D-pad part in {prefix}, found {len(boxes)}")

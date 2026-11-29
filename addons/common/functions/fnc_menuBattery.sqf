@@ -33,7 +33,8 @@ private _lines = switch (true) do {
             default {["EXT", format ["CHARGING %1%2", floor (_charge * 100), "%"]]};
         }
     };
-    case (!GVAR(batteries)): {["---", "NOT IN USE"]};
+    // Radios without rusr_battery (the R-187P1 for now) ignore batteries
+    case (!GVAR(batteries) || {getText (([_radioId] call FUNC(getRadioConfig)) >> "rusr_battery") == ""}): {["---", "NOT IN USE"]};
     case (_charge < 0): {["NONE", "NO BATTERY"]};
     default {
         private _minutes = floor (_charge * ([_radioId] call FUNC(getBatteryLife)) / 60);

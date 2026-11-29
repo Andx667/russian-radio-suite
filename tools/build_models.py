@@ -125,6 +125,25 @@ MODELS = {
         "antenna": [[0.0148, -0.0078, 0.2058], [0.0285, 0.0058, 0.2667]],
         # From high up, as the M3TRS handheld, so the antenna doesn't shrink the radio in the picture
         "icon_view": [-0.6, 1, 2.2],
+        "gui": {
+            "parts": [["r187p1", [0, 0, 0], 0, [obj]] for obj in R187P1_OBJECTS],
+            # From the front and a little above, so the volume knob on top shows
+            "view": [0, 1, 0.35],
+            # The knob on top: volume, all the way down is off (rusr_volumeIsPower)
+            "knobs": {
+                "volume": {"objects": ["knob"], "angles": VOLUME_ANGLES},
+            },
+            # 18 keys, one loose part each (plus two small nubs that merge into it): the soft keys
+            # either side of the up arrow (MENU and EXIT on the screen), call and end either side
+            # of the down arrow, then the number keys
+            "keys": {
+                "keypad": [["menu", "up", "exit"], ["call", "down", "end"], ["1", "2", "3"], ["4", "5", "6"],
+                           ["7", "8", "9"], ["star", "0", "hash"]],
+            },
+            # The colour display isn't found by find_display (made for the M3TR family's grey LCDs):
+            # its region is the display object's
+            "buttons": {"display": ["display"]},
+        },
     },
 }
 
@@ -325,7 +344,9 @@ def run_gui(name, spec, data, tmp):
     with open(os.path.join(tmp, f"{name}_gui_shifts.json")) as f:
         shifts = json.load(f)
     image = Image.open(job["gui"]).convert("RGBA")
-    regions["display"] = find_display(image)
+    # A "display" button region (the display object) wins over the search for the lit LCD
+    if "display" not in regions:
+        regions["display"] = find_display(image)
     blank_display(image, regions["display"])
     image.save(job["gui"])
     ui = os.path.join(data, "ui")
@@ -415,7 +436,12 @@ def blank_display(image, region):
     box = (inner[0] - pad, inner[1] - pad, inner[2] + pad, inner[3] + pad)
     margin = (box[0] - size, box[1] - size, box[2] + size, box[3] + size)
     closed = image.crop(margin).convert("RGB")
-    closed = closed.filter(ImageFilter.MaxFilter(size)).filter(ImageFilter.MinFilter(size)).filter(ImageFilter.GaussianBlur(2))
+    # Light text on a dark display (the R-187P1's colour screen) needs the opening instead (min,
+    # then max filter), which removes the light strokes
+    first, second = ImageFilter.MaxFilter(size), ImageFilter.MinFilter(size)
+    if np.asarray(image.crop(inner).convert("L"), float).mean() < 128:
+        first, second = second, first
+    closed = closed.filter(first).filter(second).filter(ImageFilter.GaussianBlur(2))
     closed = np.asarray(closed, float)[size:-size, size:-size]
     pixels = np.asarray(image, float).copy()
     area = pixels[box[1]:box[3], box[0]:box[2]]

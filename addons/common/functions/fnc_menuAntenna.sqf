@@ -32,7 +32,8 @@ private _lines = switch (true) do {
     case (!isNil "_rackPower" && {_rackPower > 0}): {["RACK", "VEHICLE ANTENNA"]};
     case (!isNil "_groundSpike" && {_groundSpike select 0}): {["EXTERNAL", "GROUND SPIKE"]};
     case (_antenna == ""): {["NONE", "SHORT RANGE ONLY"]};
-    default {["FITTED", toUpper getText (configFile >> "CfgWeapons" >> _antenna >> "displayName")]};
+    // The ACRE2 component's name: an antenna isn't always an item too (the R-187P1's stub)
+    default {["FITTED", toUpper getText (configFile >> "CfgAcreComponents" >> _antenna >> "name")]};
 };
 
 createHashMapFromArray [
