@@ -15,11 +15,10 @@ This addon is a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0), renam
    - `rusr_transmitPower`: transmit power in mW for its presets
    - `rusr_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
    - `rusr_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
-   - `rusr_battery`, `rusr_batteryLife`, `rusr_batteryTransmitFactor`: its battery, see *Batteries*
    - `rusr_gpsBuiltIn`, `rusr_gpsAntenna`: its GPS, see *GPS*
 4. Dialog: inherits `rusr_common_RadioDialog`, with a picture, LCD controls (`rusr_common_LcdText`, `LcdSegment`, `LcdBar`, placed with `LCD_POS`), `rusr_common_Knob` controls and the key area (`rusr_common_KeyArea`, `KeyPressed`, `rusr_keys[] = GUI_KEYS`), all placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
 
-`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `rusr_isRadio = 1` and adds its battery life setting, so radio addons need no scripts.
+`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `rusr_isRadio = 1` so radio addons need no scripts.
 
 ### Radio data and presets
 
@@ -35,7 +34,7 @@ This addon is a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0), renam
 
 ### Radio window
 
-`fnc_openGui` opens the radio's `rusr_dialog`; `fnc_renderGui` fills the LCD, turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up, right click down). `power` is the M3TR's mode switch, OFF, RX and RX-TX: RX is the radio on with radio state `rxOnly` (synced, so it stays with the radio and in racks), and `fnc_handlePTTDown` refuses PTT with `Acre_GenericBeepLow` while it is set. While the window is open, a PFH runs `renderGui` every 0.25 s (`LCD_REFRESH_INTERVAL`), so reception, transmission and battery show live; it removes itself when the window closes.
+`fnc_openGui` opens the radio's `rusr_dialog`; `fnc_renderGui` fills the LCD, turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up, right click down). `power` is the M3TR's mode switch, OFF, RX and RX-TX: RX is the radio on with radio state `rxOnly` (synced, so it stays with the radio and in racks), and `fnc_handlePTTDown` refuses PTT with `Acre_GenericBeepLow` while it is set. While the window is open, a PFH runs `renderGui` every 0.25 s (`LCD_REFRESH_INTERVAL`), so reception and transmission show live; it removes itself when the window closes.
 
 **LCD.** The build takes the fixed reading baked into the texture off the window picture, and the dialog draws its own in Arma's `LCD14` (14-segment) font, laid out like the original's home screen. Controls with `rusr_lcd = 1` are hidden while the radio is off. A control with an `rusr_field` shows that field of the current menu page: text controls through `rusr_format`, bars (`LcdBar`) as 0-1, segments (`rusr_segment = n`) while the value is at least n. Controls without a field are the radio's fixed markings (`CH`, `BAT`, ...). `renderGui` collects the LCD controls once per window.
 
@@ -50,7 +49,6 @@ This addon is a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0), renam
 | FREQ | `fnc_menuFrequency` | six digits (`###.###` MHz), `enter` sets the current channel's frequency, `clear` deletes a digit |
 | TONE | `fnc_menuTone` | four digits (`###.#` Hz) or `0` for off, `enter` sets the current channel's CTCSS tone (one of `CTCSS_TONES`), `clear` deletes a digit |
 | AUDIO | `fnc_menuAudio` | `enter` switches between headset and loudspeaker: synced radio state `speaker`, read by `fnc_isExternalAudio` |
-| BAT | `fnc_menuBattery` | none: charge and time left, or vehicle power |
 | ANT | `fnc_menuAntenna` | none: fitted antenna, none, the rack's, or the ground spike antenna |
 | GPS | `fnc_menuGps` | none: grid and altitude from `fnc_getGpsPosition`, or no fix |
 | LINK | `fnc_menuLink` | none: transmit power, received or last signal in dBm (`handleMultipleTransmissions` keeps it as scratch `signal`), grid of the last heard station (scratch `heardPosition`: `fnc_getGpsPosition` of the transmitting radio, taken when reception of a new transmitter starts, `[]` without a fix) |
@@ -58,10 +56,6 @@ This addon is a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0), renam
 **Frequencies and tones.** FREQ only accepts frequencies in the radio's band (`rusr_frequencyMin` / `rusr_frequencyMax`, MHz), TONE only the standard CTCSS tones (`CTCSS_TONES`, stored as the list's own value so it compares equal with ACRE2's radios). Channel hashes can't be sent over the network, so the changes are the radio states `frequencies` (`[channel index, MHz]`) and `tones` (`[channel index, Hz]`, 0 = off), set with `setState`, so every machine and JIP get them. `fnc_applyTransmitPower` gives the channel a local copy with that frequency (TX and RX) and tone (`CTCSSTx` and `CTCSSRx`), like it does for rack power. Presets have no tone; ACRE2's own radios send and require 250.3 Hz by default, so talking to them needs that tone set on TONE. ACRE2's `setChannelData` stays unsupported.
 
 Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_PICTURE`, `IDC_VOLUME_PICTURE`, `IDC_POWER_PICTURE`) under its invisible button, and `renderGui` shows the frame for the current state: channel index, `round (volume / 0.2)` and the mode switch (0 OFF, 1 RX, 2 RX-TX). The frames come from the `gui` step of `tools/build_models.py`, which also fixes the positions' angles. `renderGui` runs on every change from the window and on the LCD refresh, so changes made elsewhere (keybinds, API) show too.
-
-**Battery animation** (MR3000P, like ACRE2's AN/PRC-343 handle). The window picture is rendered without the battery; a picture control (`IDC_BATTERY_PICTURE`) shows it, and `renderGui` hides it while no battery is in. `fnc_changeBattery`, called by the batteries addon's ACE3 actions and by the battery button, opens the window and flips that picture through `rusr_batteryFrames` frames (`battery_<n>` in the knob pictures) with a PFH: the battery slides down and fades out (fading uncovers the picture without battery), the code that changes the battery runs, and if a battery is in afterwards it slides back on (`BATTERY_SLIDE_TIME`, `BATTERY_SWAP_PAUSE`). `GVAR(batteryAnimating)` keeps `renderGui` off the picture meanwhile. If the window closes early, the battery is still changed. Radios whose dialog has no frames (the manpacks, whose battery doesn't show in their window) change it straight away.
-
-A battery button (`IDC_BATTERY`) calls `fnc_onBattery`; the dialog's `rusr_batteryButton` says what it does. `"slot"` (MR3000P: an invisible button on `GUI_BATTERY_VISIBLE`, where the battery shows, from a mask render): left click takes the battery out, or without one puts in the fullest the player carries. `"swap"` (manpacks: a panel button, its window doesn't show the battery): always puts in the fullest, swapping the one in it, and clicks. It works while the radio is off, unlike the keys, so a dead radio can get a new battery. Like the ACE3 entries, only with batteries enabled and for carried radios; `renderGui` hides the button otherwise and sets its tooltip.
 
 Connector buttons call `fnc_onConnector`, so antennas work without ACE3: `IDC_ANTENNA` over the antenna connector (`GUI_ANTENNA_BUTTON`, both radios) takes the fitted antenna off, or fits the first RUSR antenna the player carries; `IDC_GPS` over the manpacks' GPS socket (`GUI_GPS_BUTTON`) unplugs the GPS antenna or plugs in the radio's. Their regions come from the build's `buttons` (the connector objects; the window is rendered without antenna or GPS antenna). Only for carried radios, a racked one uses the rack's antenna; `renderGui` hides them otherwise and sets their tooltips. Dialogs with `IDC_ANTENNA_PICTURE` (both radios) / `IDC_GPS_PICTURE` (the manpacks) show those pictures while an antenna (radio state `antenna`; no state means the radio's own) or GPS antenna (`gpsAntenna`) is connected.
 
@@ -100,33 +94,8 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 
 The code is our own implementation of that interface. ACRE2 and this mod are both GPL-3.0; code adapted from ACRE2 keeps its original author in the function header.
 
-### Batteries
-
-- **Settings:** batteries are opt-in.
-  - `rusr_common_batteries` turns them on. It's global and needs a mission restart.
-  - Each radio gets its own battery life setting, `rusr_common_batteryLife_<radio class>`, in hours. They're added in `initSettings.inc.sqf`, with the radio's `rusr_batteryLife` as the default.
-  - `rusr_common_rackChargeTime`: hours a vehicle rack takes to charge an empty battery (default 2, 0 off).
-- **Radio config:** `rusr_battery` (its battery item), `rusr_batteryLife` (hours) and `rusr_batteryTransmitFactor` (how many times faster transmitting drains).
-- **Battery items:** a battery item is a magazine (`CfgMagazines`, `count = 100`) whose round count is its charge in percent. So each battery keeps its own charge in inventories and containers, and Arma syncs it.
-- **Charge, without ticking:**
-  - Radio data `battery` holds `[item, charge 0-1, CBA_missionTime]`, with the item `""` when the battery is taken out. The charge is the one at that time.
-  - `fnc_getBatteryCharge` works out the current charge. A radio that is on, not in a rack (`rackPower`) and has a battery drains `1 / life` per second. A racked radio charges `1 / (3600 * rusr_common_rackChargeTime)` per second up to full, on or off (0: no charging). Mounting and unmounting already store the charge up to then (`fnc_updateBattery`), so the switch between draining and charging needs nothing else.
-  - `getState "batteryCharge"` returns that charge (-1 without a battery), so other code doesn't need the radio data.
-- **Keeping machines in step:** ACRE2 replays data events on every machine, so the battery state is one `setState` value computed on the machine that changes it.
-  - `fnc_updateBattery` stores the charge up to now before anything that changes whether the battery drains (mounting, unmounting).
-  - It also runs at PTT up, where it subtracts the transmission's extra drain: `rusr_batteryTransmitFactor - 1` times its length.
-  - `setOnOffState` is itself an event that runs on every machine, so it updates the radio data directly.
-- **Empty radios:** `getOnOffState` reports a switched-on radio as off while its charge is 0 or it has no battery, except in a rack (vehicle power). A radio class without `rusr_battery` gets no `battery` state and no battery life setting, and ignores batteries.
-  - So an empty radio goes off on every machine at the same time, without any network message.
-  - Switching it on again does nothing until it gets a battery with charge left.
-  - The LCD shows the charge as battery bars (MR3000P) or a battery gauge (manpacks), blinking below 10 %.
-- **Notification:** `fnc_checkBatteries` runs every 10 s on clients while batteries are enabled. It notifies the player once when one of their radios (`acre_api_fnc_getCurrentRadioList`) runs empty while switched on.
-- **Swapping:** `fnc_insertBattery` and `fnc_removeBattery` swap the radio's battery with one from the unit's inventory.
-  - The swap actions live in the `batteries` addon.
-  - To remove a magazine with a given round count, they use `addMagazineAmmoCargo` with -1 on the container that holds it.
-
 ## Known limits
 
 - No channel programming on a radio in play; channels come from the preset.
 - No encryption.
-- Transmit drain is counted at PTT up, so a nearly empty radio finishes its transmission and switches off afterwards.
+- No batteries: radios never run empty.

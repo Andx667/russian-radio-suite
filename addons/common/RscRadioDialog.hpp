@@ -73,13 +73,6 @@ class GVAR(RadioDialog) {
     rusr_keys[] = {};
     // {key, menu action, digit it types}, see menuKey
     rusr_keyActions[] = {};
-    // Frames of the battery picture (IDC_BATTERY_PICTURE, see changeBattery); 0: no battery
-    // animation
-    rusr_batteryFrames = 0;
-    // What its battery button (IDC_BATTERY, see onBattery) does: "slot" takes the battery out, or
-    // without one puts the fullest spare in; "swap" puts the fullest spare in, swapping the
-    // battery in it
-    rusr_batteryButton = "";
     onLoad = QUOTE(_this call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };

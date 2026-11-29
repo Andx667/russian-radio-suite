@@ -1,8 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns one value of the radio data. ACRE2 radio interface. "batteryCharge" isn't stored but
- * worked out from the battery state (see getBatteryCharge).
+ * Returns one value of the radio data. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -19,7 +18,6 @@
  * Public: No
  */
 
-params ["_radioId", "", "_eventData", "_radioData"];
+params ["", "", "_eventData", "_radioData"];
 
-if (_eventData == "batteryCharge") exitWith {[_radioId, _radioData] call FUNC(getBatteryCharge)};
 _radioData getVariable _eventData

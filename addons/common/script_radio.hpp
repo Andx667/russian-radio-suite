@@ -25,13 +25,9 @@
 // the shade that briefly darkens a pressed key
 #define IDC_KEYS 204
 #define IDC_KEY_PRESSED 304
-// Battery picture (radios whose window shows the battery): its frames slide the battery off when it is swapped (changeBattery)
-#define IDC_BATTERY_PICTURE 305
 // Antenna and GPS antenna pictures: shown on their connectors while connected (renderGui)
 #define IDC_ANTENNA_PICTURE 306
 #define IDC_GPS_PICTURE 307
-// Invisible button over the battery (onBattery): take it out, or put one in
-#define IDC_BATTERY 205
 // Invisible buttons over the antenna connector and the GPS socket (onConnector): take it off, or
 // fit one the player carries
 #define IDC_ANTENNA 206

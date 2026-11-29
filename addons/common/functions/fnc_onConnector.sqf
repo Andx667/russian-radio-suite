@@ -3,8 +3,8 @@
  * Author: Andx
  * Click on a connector in the radio window, without ACE3: the antenna connector (IDC_ANTENNA)
  * takes the fitted antenna off, or fits the first RUSR antenna the player carries; the GPS socket
- * (IDC_GPS) unplugs the GPS antenna, or plugs in the radio's if carried. Only for carried radios,
- * like the battery button (renderGui hides the buttons otherwise and sets their tooltips).
+ * (IDC_GPS) unplugs the GPS antenna, or plugs in the radio's if carried. Only for carried radios
+ * (renderGui hides the buttons otherwise and sets their tooltips).
  *
  * Arguments:
  * 0: Button control <CONTROL>

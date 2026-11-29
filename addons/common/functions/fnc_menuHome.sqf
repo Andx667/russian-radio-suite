@@ -38,13 +38,6 @@ private _power = _channelData getVariable ["power", 0];
 private _receiving = [_radioId, "receiving", false] call acre_sys_data_fnc_getScratchData;
 private _transmitting = [_radioId, "PTTDown", false] call acre_sys_data_fnc_getScratchData;
 
-// Full without batteries; below BATTERY_LOW the battery blinks
-private _charge = 1;
-if (GVAR(batteries)) then {
-    _charge = ([_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent) max 0;
-    if (_charge < BATTERY_LOW && {diag_tickTime % 1 < 0.5}) then {_charge = 0};
-};
-
 createHashMapFromArray [
     ["channel", str (_channel + 1)],
     ["channel2", (["", "0"] select (_channel < 9)) + str (_channel + 1)],
@@ -59,7 +52,5 @@ createHashMapFromArray [
     // Tone squelch: the CTCSS tone in whole Hz (the field is narrow), or OFF
     ["squelch", [(_channelData getVariable ["CTCSSRx", 0]) toFixed 0, "OFF"] select ((_channelData getVariable ["CTCSSRx", 0]) == 0)],
     // Power in watts; LO below 1 W (no antenna fitted)
-    ["power", ["LO", format ["%1W", round (_power / 1000)]] select (_power >= 1000)],
-    ["battery", _charge],
-    ["batteryBars", ceil (_charge * 4)]
+    ["power", ["LO", format ["%1W", round (_power / 1000)]] select (_power >= 1000)]
 ]

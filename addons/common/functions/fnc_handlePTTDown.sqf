@@ -31,5 +31,4 @@ if (!isNil "_rxOnly" && {_rxOnly}) exitWith {
 };
 [_radioId, "Acre_GenericBeep", [0, 0, 0], [0, 1, 0], _volume] call acre_sys_radio_fnc_playRadioSound;
 [_radioId, "PTTDown", true] call acre_sys_data_fnc_setScratchData;
-[_radioId, "PTTDownTime", CBA_missionTime] call acre_sys_data_fnc_setScratchData;
 true

@@ -16,9 +16,6 @@ class CfgAcreComponents {
     //   rusr_antenna         - its own antenna (item and ACRE2 antenna component of the same
     //                         name, also its default component on connector 0)
     //   rusr_knobImages      - format string for its knob pictures, %1 knob, %2 position
-    //   rusr_battery         - its battery (CfgMagazines, round count = charge in percent)
-    //   rusr_batteryLife     - battery life in hours while on, default of its CBA setting
-    //   rusr_batteryTransmitFactor - how many times faster transmitting drains the battery
     //   rusr_gpsBuiltIn      - 1 if its GPS always has a fix (GPS menu page)
     //   rusr_gpsAntenna      - the GPS antenna item its GPS needs for a fix, "" for none; in a
     //                         rack it uses the vehicle antenna's GPS
@@ -32,9 +29,6 @@ class CfgAcreComponents {
         rusr_volumeIsPower = 0;
         rusr_knobImages = "";
         rusr_antenna = "";
-        rusr_battery = "";
-        rusr_batteryLife = 10;
-        rusr_batteryTransmitFactor = 1;
         rusr_gpsBuiltIn = 0;
         rusr_gpsAntenna = "";
 
