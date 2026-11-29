@@ -5,7 +5,7 @@ The R-105D manpack and its radio station, built on `rusr_common` (see its README
 ## Radio
 
 - `ACRE_RUSR_R105D` with its 512 ID classes and ACRE2 component; `rusr_r105_item` is its ground holder. The component is named `r105` after the model files, the classes after the real designation.
-- Band 36-46.1 MHz, 1 W. The shared presets reach past the band (channels 14-16 of `default`, the other presets entirely); the radio uses them anyway, as presets don't know the band.
+- Band 36-46.1 MHz, 1 W. It is the narrowest band in the mod, so common's shared channel plan is laid out to fit inside it.
 - The power switch is top left, the frequency-setting knob top right. Its frequency window is blue glass without a scale, so the dialog's text is light.
 
 ## Station

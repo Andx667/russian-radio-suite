@@ -4,13 +4,15 @@
 #include "\z\rusr\addons\main\script_macros.hpp"
 #include "script_radio.hpp"
 
-// Channel plan shared by all radios, so they are in the same net by default: 16 VHF FM
-// channels per preset, 0.5 MHz apart. The four presets are 8 MHz apart so they don't share
-// frequencies: default 40.000-47.500, default2 48.000-55.500 and so on.
-#define CHANNEL_COUNT 16
-#define PRESET_BASE_FREQUENCY 40
-#define PRESET_SPACING 8
-#define CHANNEL_SPACING 0.5
+// Channel plan shared by all radios, so they are in the same net by default: 8 VHF FM
+// channels per preset, 0.25 MHz apart. The four presets are 2.5 MHz apart so they don't share
+// frequencies: default 36.000-37.750, default2 38.500-40.250, default3 41.000-42.750, default4
+// 43.500-45.250. All of it lies in every radio's real band (the narrowest is the R-105D's,
+// 36-46.1 MHz).
+#define CHANNEL_COUNT 8
+#define PRESET_BASE_FREQUENCY 36
+#define PRESET_SPACING 2.5
+#define CHANNEL_SPACING 0.25
 
 // How often (seconds) the open radio dialog's LCD is updated
 #define LCD_REFRESH_INTERVAL 0.25

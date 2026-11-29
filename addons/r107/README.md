@@ -6,7 +6,7 @@ The R-107 manpack and its radio station, built on `rusr_common` (see its README,
 
 - `ACRE_RUSR_R107` (`CfgWeapons`, `ACRE_BaseRadio`) with its 512 ID classes, and the ACRE2 component of the same name in `CfgAcreComponents.hpp`. A pack radio (`isPackRadio`), backpack only (`allowedSlots[] = {901}`), mass as ACRE2's PRC-77. `rusr_r107_item` is its ground holder for Eden and Zeus.
 - Values from the real radio where they are published (see the user docs): band 20-52 MHz, 1 W. Receiver figures aren't published; it has the AN/PRC-77's.
-- No keypad, so of common's menu pages only the home page is used: the frequency-setting knob is the channel knob (16 positions, a full turn), the power switch is volume and power (`rusr_volumeIsPower`; its picture shows off at position 0 and on for the five volume positions).
+- No keypad, so of common's menu pages only the home page is used: the frequency-setting knob is the channel knob (8 positions, a full turn), the power switch is volume and power (`rusr_volumeIsPower`; its picture shows off at position 0 and on for the five volume positions).
 - Its antenna is `rusr_r107_antenna` (gain of ACRE2's AT-271, the PRC-77 whip) on connector 0, fixed. The model has no antenna yet.
 - Connector 2 (`Vehicle`, `CONNECTOR_RUSR_RACK`) takes it into its rack.
 
