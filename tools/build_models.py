@@ -34,13 +34,25 @@ A3_TOOLS = os.environ.get("A3_TOOLS", r"E:\SteamLibrary\steamapps\common\Arma 3 
 IMAGE_TO_PAA = os.path.join(A3_TOOLS, "ImageToPAA", "ImageToPAA.exe")
 BLENDER = os.environ.get("BLENDER", r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe")
 
-# Texture set name -> (owning component, source texture prefix in assets/textures).
-# A set is built with its owning component; other models can still use it.
-# Filled in as the radios' assets are imported.
-TEXTURE_SETS = {}
+# Texture set name -> (owning component, source texture prefix in assets/textures[, size]).
+# A set is built with its owning component; other models can still use it. size lowers the
+# texture size for sets that cover a small part. The source can instead be a procedural colour
+# ("#(argb,...)"), for source materials without textures: no PAA, the colour is the face texture.
+TEXTURE_SETS = {
+    "rusr_r187p1": ("r187p1", "lambert5"),
+    "rusr_r187p1_keypad": ("r187p1", "phongE3", 1024),
+    "rusr_r187p1_display": ("r187p1", "phong3", 1024),
+    "rusr_r187p1_connector": ("r187p1", "phongE5", 512),
+    "rusr_r187p1_black": ("r187p1", "#(argb,8,8,3)color(0.02,0.02,0.02,1,CO)"),
+}
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
 MAX_TEXTURE_SIZE = 2048
+# Stand-ins for maps a source doesn't have: a flat normal map, no ambient shadow and a plain,
+# fairly matte specular (Sketchfab downloads often have only a base colour)
+FLAT_NOHQ = "#(argb,8,8,3)color(0.5,0.5,1,1,NOHQ)"
+PLAIN_AS = "#(argb,8,8,3)color(1,1,1,1,AS)"
+PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 
 # parts: [entity, offset xyz, rotation, objects]. Offsets are in metres, Blender axes (front +Y,
 # up +Z), applied after the rotation. Rotation is degrees about Z, or [x, y, z] degrees.
@@ -90,7 +102,31 @@ VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
 
 # One entry per model, filled in as the radios' assets are imported. The comments above describe
 # the keys; M3TR Radio Suite's build_models.py has complete examples (radio, window, battery, antenna).
-MODELS = {}
+# One part per source object of the R-187P1, so each is decimated on its own: on the joined mesh
+# the small parts (2-face display, knob) would collapse first.
+R187P1_OBJECTS = ("body", "keypad", "display", "connector", "antenna", "knob")
+
+MODELS = {
+    "r187p1": {
+        "component": "r187p1",
+        "materials": {
+            "lambert5": "rusr_r187p1",
+            "phongE3": "rusr_r187p1_keypad",
+            "phong3": "rusr_r187p1_display",
+            "phongE5": "rusr_r187p1_connector",
+            "phongE4": "rusr_r187p1_black",
+            "phongE6": "rusr_r187p1_black",
+        },
+        # About 1 kg with battery
+        "mass": 1.0,
+        "parts": [["r187p1", [0, 0, 0], 0, [obj]] for obj in R187P1_OBJECTS],
+        "cylinders": ["antenna"],
+        "hull": [[[-0.0356, -0.0176, 0.0], [0.0356, 0.0176, 0.2173]]],
+        "antenna": [[0.0148, -0.0078, 0.2058], [0.0285, 0.0058, 0.2667]],
+        # From high up, as the M3TRS handheld, so the antenna doesn't shrink the radio in the picture
+        "icon_view": [-0.6, 1, 2.2],
+    },
+}
 
 STEPS = ("textures", "model", "icon", "gui")
 
@@ -124,36 +160,54 @@ def to_paa(src, dst):
 
 
 def load_rgb(name):
-    return np.asarray(Image.open(os.path.join(ASSETS, "textures", name)).convert("RGB"), np.uint8)
+    path = os.path.join(ASSETS, "textures", name)
+    return np.asarray(Image.open(path).convert("RGB"), np.uint8) if os.path.isfile(path) else None
 
 
-def build_textures(name, src, data, tmp):
+def is_color(texture_set):
+    return TEXTURE_SETS[texture_set][1].startswith("#")
+
+
+def face_texture(texture_set):
+    # The texture the model's faces use: the set's _co PAA, or its procedural colour
+    component, source = TEXTURE_SETS[texture_set][:2]
+    return source if is_color(texture_set) else pbo_path(component, "data", f"{texture_set}_co.paa")
+
+
+def build_textures(name, src, max_size, data, tmp):
+    # Builds the maps the source has; returns their kinds. normal and metallicRoughness are
+    # optional (build_rvmat uses stand-ins).
     co, nor, mr = (load_rgb(f"{src}_{kind}.png") for kind in ("baseColor", "normal", "metallicRoughness"))
-    if co.shape[0] > MAX_TEXTURE_SIZE:
-        size = (MAX_TEXTURE_SIZE, MAX_TEXTURE_SIZE)
-        co, nor = (np.asarray(Image.fromarray(i, "RGB").resize(size, Image.LANCZOS)) for i in (co, nor))
-    images = {"co": co, "nohq": nor}
-    # glTF metallicRoughness packs AO in R, roughness in G and metalness in B.
-    small = np.asarray(Image.fromarray(mr, "RGB").resize((1024, 1024), Image.LANCZOS), float) / 255
-    gloss, metal, ao = 1 - small[:, :, 1], small[:, :, 2], (small[:, :, 0] * 255).astype(np.uint8)
-    spec_level = np.clip((0.08 + 0.35 * metal) * (0.35 + 0.65 * gloss), 0, 1)
-    white = np.full(gloss.shape, 255, np.uint8)
-    images["smdi"] = np.dstack((white, (spec_level * 255).astype(np.uint8), (gloss * 255).astype(np.uint8)))
-    images["as"] = np.dstack((white, ao, white))
+    images = {"co": co}
+    if nor is not None:
+        images["nohq"] = nor
+    if co.shape[0] > max_size:
+        size = (max_size, max_size)
+        images = {kind: np.asarray(Image.fromarray(i, "RGB").resize(size, Image.LANCZOS)) for kind, i in images.items()}
+    if mr is not None:
+        # glTF metallicRoughness packs AO in R, roughness in G and metalness in B.
+        side = min(1024, max_size)
+        small = np.asarray(Image.fromarray(mr, "RGB").resize((side, side), Image.LANCZOS), float) / 255
+        gloss, metal, ao = 1 - small[:, :, 1], small[:, :, 2], (small[:, :, 0] * 255).astype(np.uint8)
+        spec_level = np.clip((0.08 + 0.35 * metal) * (0.35 + 0.65 * gloss), 0, 1)
+        white = np.full(gloss.shape, 255, np.uint8)
+        images["smdi"] = np.dstack((white, (spec_level * 255).astype(np.uint8), (gloss * 255).astype(np.uint8)))
+        images["as"] = np.dstack((white, ao, white))
     for kind, pixels in images.items():
         png = os.path.join(tmp, f"{name}_{kind}.png")
         Image.fromarray(pixels, "RGB").save(png)
         to_paa(png, os.path.join(data, f"{name}_{kind}.paa"))
+    return set(images)
 
 
-def build_rvmat(name, component, data):
+def build_rvmat(name, component, data, kinds=("nohq", "as", "smdi")):
     base = pbo_path(component, "data", name)
     stages = [
-        f"{base}_nohq.paa",
+        f"{base}_nohq.paa" if "nohq" in kinds else FLAT_NOHQ,
         "#(argb,8,8,3)color(0.5,0.5,0.5,1,DT)",
         "#(argb,8,8,3)color(0,0,0,0,MC)",
-        f"{base}_as.paa",
-        f"{base}_smdi.paa",
+        f"{base}_as.paa" if "as" in kinds else PLAIN_AS,
+        f"{base}_smdi.paa" if "smdi" in kinds else PLAIN_SMDI,
         "#(ai,32,128,1)fresnel(1.3,0.7)",
         "#(argb,8,8,3)color(0,0,0,1,CO)",
     ]
@@ -224,7 +278,7 @@ def run_blender(name, spec, data, steps, tmp):
     for source, texture_set in spec["materials"].items():
         component = TEXTURE_SETS[texture_set][0]
         job["materials"][source] = [
-            pbo_path(component, "data", f"{texture_set}_co.paa"),
+            face_texture(texture_set),
             pbo_path(component, "data", f"{texture_set}.rvmat"),
         ]
     script = os.path.join(ROOT, "tools", "build_models_blender.py")
@@ -434,8 +488,12 @@ def main(names, steps):
         with tempfile.TemporaryDirectory() as tmp:
             if "textures" in steps:
                 for texture_set in owned:
-                    build_textures(texture_set, TEXTURE_SETS[texture_set][1], data, tmp)
-                    build_rvmat(texture_set, component, data)
+                    if is_color(texture_set):
+                        build_rvmat(texture_set, component, data, kinds=())
+                        continue
+                    _, source, *size = TEXTURE_SETS[texture_set]
+                    kinds = build_textures(texture_set, source, size[0] if size else MAX_TEXTURE_SIZE, data, tmp)
+                    build_rvmat(texture_set, component, data, kinds)
                 if "display" in spec:
                     build_display(f"rusr_{name}", spec, component, data, tmp)
             if "model" in steps or "icon" in steps:

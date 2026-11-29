@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="rusr">
+    <Package name="r187p1">
+        <Key ID="STR_rusr_r187p1_DescriptionShort">
+            <English>Handheld radio</English>
+            <German>Handfunkgerät</German>
+        </Key>
+        <Key ID="STR_rusr_r187p1_DisplayName">
+            <English>R-187P1 Azart</English>
+            <German>R-187P1 Azart</German>
+        </Key>
+    </Package>
+</Project>

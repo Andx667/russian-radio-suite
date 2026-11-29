@@ -75,3 +75,4 @@ markdown_extensions:
 # TEMPLATE: add one page per addon or feature
 nav:
   - Home: index.md
+  - R-187P1: r187p1.md

@@ -12,3 +12,7 @@ rename "[Unreleased]" below to "[X.Y.Z] - YYYY-MM-DD" matching that
 version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
+
+### Added
+
+* R-187P1 - Add the R-187P1 Azart handheld as an inventory item, without ACRE2 function yet by Andx

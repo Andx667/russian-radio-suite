@@ -37,8 +37,10 @@ VISUAL_LODS = ((1, 1.0), (2, 0.4), (4, 0.12), (8, 0.04))
 MIN_LOD_FACES = 300
 # Decimated parts keep at least this many faces (small parts like a battery fall apart below it)
 PART_MIN_FACES = 100
-# From this ratio down, the job's "cylinders" objects become simple cylinders with this many sides
-CYLINDER_RATIO = 0.12
+# From this ratio down, the job's "cylinders" objects become simple cylinders with this many sides.
+# Includes resolution 2: decimating the R-187P1's stubby antenna to 0.4 collapsed its neck and
+# left it floating above the radio.
+CYLINDER_RATIO = 0.4
 CYLINDER_SIDES = 8
 # Face attribute with the index of the source part (job "parts") each face came from
 PART_ATTRIBUTE = "rusr_part"
