@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-29
+
 ### Added
 
-* R-187P1 - Add the R-187P1 Azart handheld as an ACRE2 radio (27-520 MHz, 4 W, radio window with its keypad and colour screen) by Andx
+* R-187P1 - Add the R-187P1 Azart handheld as an ACRE2 radio (27-520 MHz, 4 W, radio window with its keypad and colour screen, ground spike antenna) by Andx

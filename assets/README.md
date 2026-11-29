@@ -9,8 +9,6 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | Model | Original | Author | Licence |
 | --- | --- | --- | --- |
 | R-187P1 | [R-187P1 Azart - Handheald Combat Radio](https://sketchfab.com/3d-models/r-187p1-azart-handheald-combat-radio-70225bd7152645f689593ac423bbbf6b) | Unreal Nick | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| R-159 | [R_159_Russian military radio station](https://sketchfab.com/3d-models/r-159-russian-military-radio-station-4c944f9a930440ad8ce1c95d59f6499e) | stas_rost | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Military Radio | [Military Radio](https://sketchfab.com/3d-models/military-radio-f5c8f0420f054b32a2e977fbcd248d84) | curichenkow | CC Attribution |
 
 ## Layout
 
@@ -56,7 +54,11 @@ Changes from the download:
 
 The download has no normal maps, and `lambert5_metallicRoughness` has the same values in roughness and metalness (both near 1), so the body comes out matte. The display's base colour already shows a lit reading; `phong3_emissive` is a plain tint and isn't used in game.
 
-## Not imported yet
+## Promo images
 
-- **R-159**: the model has no textures (material colours only) and about 218k faces; it needs a low-poly version and a bake first.
-- **Military Radio**: which real radio it shows, and therefore its true size, is still to be identified.
+`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: two R-187P1s on a dark table. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
+
+## Candidates not used
+
+- **R-159** ("R_159_Russian military radio station" by stas_rost, CC BY 4.0): no textures (material colours only) and about 218k faces; it would need a low-poly version, merged materials and a frequency-dial radio window.
+- **Military Radio** (curichenkow): not a real radio. Its labels ("Р-213-67") are made up, and it is based on Simon Fuchs' paid tutorial model, whose redistribution terms are unclear.

@@ -1,34 +1,47 @@
 # Russian Radio Suite
 
-__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional.
+<p align="center">
+    <img src="./img/banner.jpg" alt="Russian Radio Suite">
+</p>
 
-__Russian Radio Suite__ (RUSR) adds Russian and Soviet military radios to ACRE2: the R-159 manpack and the R-187P1 Azart handheld.
+<p align="center">
+    <a href="https://github.com/Andx667/russian-radio-suite/issues">
+        <img src="https://img.shields.io/github/issues-raw/Andx667/russian-radio-suite.svg?style=flat-square&label=Issues" alt="Russian Radio Suite Issues">
+    </a>
+    <a href="https://github.com/Andx667/russian-radio-suite/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Russian Radio Suite License">
+    </a>
+    <br>
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/russian-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/russian-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
+</p>
 
-> [!NOTE]
-> In development: the radios aren't built yet.
+__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction.
+
+__Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld. It works with ACRE2's own features and doesn't add new ones.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/russian-radio-suite/>
+Discord: <https://discord.gg/ag4v6kxYAa>
 
-## Planned
+## Features
 
-- R-159: Soviet VHF-FM manpack, frequency set on the panel's dials, no display or menus
-- R-187P1 Azart: Russian handheld
-- A third radio from "Military Radio" by curichenkow, once identified
-- Working with ACRE2's own features (presets, frequencies, CTCSS, loudspeaker, ground spike antenna), inventory items and props for Eden and Zeus
+- R-187P1 Azart handheld (27-520 MHz, 4 W) as an ACRE2 radio, with a radio window like the real radio's: all 18 keys clickable, volume knob and colour screen
+- Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, antenna and link status
+- Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
+- Connects to ACRE2's ground spike antenna, like ACRE2's handhelds
+- Inventory item and a placeable item for Eden and Zeus
 
 ## Contributing
 
-For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md).
+For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md). The models are built from the Blender sources in `assets/` with `tools/build_models.py`, the promo images with `tools/promo/build_promo.py` (see [assets/README.md](./assets/README.md)).
 
 ## Credits
 
-- R-159: [R_159_Russian military radio station](https://sketchfab.com/3d-models/r-159-russian-military-radio-station-4c944f9a930440ad8ce1c95d59f6499e) by stas_rost, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - R-187P1 Azart: [R-187P1 Azart - Handheald Combat Radio](https://sketchfab.com/3d-models/r-187p1-azart-handheald-combat-radio-70225bd7152645f689593ac423bbbf6b) by Unreal Nick, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [Military Radio](https://sketchfab.com/3d-models/military-radio-f5c8f0420f054b32a2e977fbcd248d84) by curichenkow, licensed CC Attribution
-- The shared radio code is based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite)
+- The shared radio code and model pipeline are based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite)
 
 ## License
 
-Russian Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).
+Russian Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The model and textures are based on an asset licensed CC BY 4.0, see [Credits](#credits).
