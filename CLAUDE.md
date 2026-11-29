@@ -9,6 +9,8 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 - **Scope**: Russian radio models on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do.
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md`):
   - R-187P1 Azart: "R-187P1 Azart - Handheald Combat Radio" by Unreal Nick, CC BY 4.0 — Russian handheld
+  - R-107: "sovet radio" by Protdj, CC BY 4.0 — Soviet VHF manpack
+  - R-105D: "r-105" by ya.babuin777, CC BY 4.0 — Soviet VHF manpack
   In-game names use the real designations (R-187P1), like ACRE2 (e.g. AN/PRC-152). Promo images: `tools/promo/build_promo.py`.
 - **Origin**: `addons/common` is a copy of M3TR Radio Suite's `m3trs_common` (1.0.0), renamed and cut down to ACRE2's own feature set; the two mods don't depend on each other.
 

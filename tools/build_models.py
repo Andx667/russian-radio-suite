@@ -44,6 +44,11 @@ TEXTURE_SETS = {
     "rusr_r187p1_display": ("r187p1", "phong3", 1024),
     "rusr_r187p1_connector": ("r187p1", "phongE5", 512),
     "rusr_r187p1_black": ("r187p1", "#(argb,8,8,3)color(0.02,0.02,0.02,1,CO)"),
+    "rusr_r107": ("r107", "r107_main"),
+    "rusr_r105_case": ("r105", "r105_case"),
+    "rusr_r105_panel": ("r105", "r105_panel", 1024),
+    "rusr_r105_body": ("r105", "r105_body", 512),
+    "rusr_r105_plate": ("r105", "r105_plate", 512),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -106,6 +111,30 @@ VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
 # the small parts (2-face display, knob) would collapse first.
 R187P1_OBJECTS = ("body", "keypad", "display", "connector", "antenna", "knob")
 
+# The manpacks (R-107, R-105D): one entity each, with the lid twice, closed (the radio carried or
+# on the ground) and open (the station). Both have the frequency-setting knob as the channel knob
+# (16 channels, a full turn) and the power switch as volume and power (rusr_volumeIsPower): off at
+# position 0, on for the five volume positions, which the switch doesn't show. The frequency
+# window is the display region, where the dialog shows the channel's frequency.
+CHANNEL_ANGLES = [-22.5 * i for i in range(16)]
+R107_OBJECTS = ("case", "details", "dial", "knob_channel", "knob_volume")
+R105_OBJECTS = ("case", "panel", "body", "dial", "knob_channel", "knob_volume")
+
+
+def manpack_gui(entity, objects, power_on, light=None):
+    return {
+        "light": light,
+        "parts": [[entity, [0, 0, 0], 0, list(objects)]],
+        # From the front, a little above; the knobs turn about the panel's normal (front, +Y)
+        "view": [0, 1, 0.15],
+        "knob_axis": [0, 1, 0],
+        "knobs": {
+            "channel": {"objects": ["knob_channel"], "angles": CHANNEL_ANGLES},
+            "volume": {"objects": ["knob_volume"], "angles": [0] + [power_on] * 5},
+        },
+        "buttons": {"display": ["dial"]},
+    }
+
 MODELS = {
     "r187p1": {
         "component": "r187p1",
@@ -144,6 +173,42 @@ MODELS = {
             # its region is the display object's
             "buttons": {"display": ["display"]},
         },
+    },
+    # R-107: 16.9 kg; the power switch (bottom right) modelled at off, a quarter turn is on
+    "r107": {
+        "component": "r107",
+        "materials": {"r107_main": "rusr_r107"},
+        "mass": 17,
+        "parts": [["r107", [0, 0, 0], 0, [*R107_OBJECTS, "lid_closed"]]],
+        "gui": manpack_gui("r107", R107_OBJECTS, -45),
+    },
+    # The R-107 station: lid open, no inventory picture
+    "r107_station": {
+        "component": "r107",
+        "materials": {"r107_main": "rusr_r107"},
+        "mass": 17,
+        "parts": [["r107", [0, 0, 0], 0, [*R107_OBJECTS, "lid_open"]]],
+        "icon": False,
+    },
+    # R-105D: about 21 kg; the power switch (top left) modelled at off (pointing up to "Выкл."),
+    # half a turn points down to "Вкл."
+    "r105": {
+        "component": "r105",
+        "materials": {"r105_case": "rusr_r105_case", "r105_panel": "rusr_r105_panel", "r105_body": "rusr_r105_body",
+                      "r105_plate": "rusr_r105_plate"},
+        "mass": 21,
+        "parts": [["r105", [0, 0, 0], 0, [*R105_OBJECTS, "lid_closed", "plate_closed"]]],
+        # Sun from the front: the R-105D's textures are fairly metallic, and with the default sun
+        # from above the case top and the panel come out bleached
+        "gui": manpack_gui("r105", R105_OBJECTS, 180, light=[0.3, 1, 0.6]),
+    },
+    "r105_station": {
+        "component": "r105",
+        "materials": {"r105_case": "rusr_r105_case", "r105_panel": "rusr_r105_panel", "r105_body": "rusr_r105_body",
+                      "r105_plate": "rusr_r105_plate"},
+        "mass": 21,
+        "parts": [["r105", [0, 0, 0], 0, [*R105_OBJECTS, "lid_open", "plate_open"]]],
+        "icon": False,
     },
 }
 

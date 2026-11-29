@@ -9,13 +9,16 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | Model | Original | Author | Licence |
 | --- | --- | --- | --- |
 | R-187P1 | [R-187P1 Azart - Handheald Combat Radio](https://sketchfab.com/3d-models/r-187p1-azart-handheald-combat-radio-70225bd7152645f689593ac423bbbf6b) | Unreal Nick | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| R-107 | [sovet radio](https://sketchfab.com/3d-models/sovet-radio-f162a09363f949b6b46d10ef53e78acf) | Protdj | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| R-105D | [r-105](https://sketchfab.com/3d-models/r-105-7578495be5474dd99ccdc4495453274d) | ya.babuin777 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Layout
 
 ```text
 assets/
   textures/   textures from the downloads, unchanged (glTF baseColor, metallicRoughness,
-              emissive; names as in the download)
+              normal, emissive; names as in the download, or prefixed with the radio
+              where the download's are generic, e.g. r107_main)
   entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
 ```
 
@@ -33,6 +36,8 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | File | What it is | Parts | Faces | Size W×D×H (m) |
 | --- | --- | --- | --- | --- |
 | `r187p1.blend` | R-187P1 handheld with its stub antenna | 6 | 5,854 | 0.071 × 0.035 × 0.267 |
+| `r107.blend` | R-107 manpack, lid closed and open, no antenna | 7 | 16,549 (lid closed) | 0.219 × 0.404 × 0.329 (lid closed) |
+| `r105.blend` | R-105D manpack, lid closed and open, no antenna | 10 | 21,536 (lid closed) | 0.195 × 0.435 × 0.295 (lid closed) |
 
 ### R-187P1
 
@@ -54,11 +59,39 @@ Changes from the download:
 
 The download has no normal maps, and `lambert5_metallicRoughness` has the same values in roughness and metalness (both near 1), so the body comes out matte. The display's base colour already shows a lit reading; `phong3_emissive` is a plain tint and isn't used in game.
 
+### R-107 and R-105D
+
+Imported through Blender's Sketchfab integration; textures written out as PNG with the radio as prefix (the R-105's download calls its materials `material` to `material_3`). Both downloads show the set with its lid open, so each entity has the lid twice: `lid_closed` (the inventory and ground model) and `lid_open` (the station), the closed one turned about the hinge from the download's. The panel faces +Y; the knobs the radio window turns (`knob_channel`, `knob_volume`) and the frequency window (`dial`, the window's display region) are separate parts, cut out of the download's meshes by their loose parts.
+
+| R-107 part | Source | Faces |
+| --- | --- | --- |
+| `case`, `details` | the download's two meshes (material `main`, now `r107_main`) | 6,623 / 8,538 |
+| `knob_channel` | frequency-setting knob (УСТАНОВКА ЧАСТОТЫ) | 506 |
+| `knob_volume` | power switch (ВЫКЛ. / ВКЛ.) | 154 |
+| `dial` | frequency window with its scale | 198 |
+| `lid_closed`, `lid_open` | the lid | 530 each |
+
+| R-105D part | Source | Faces |
+| --- | --- | --- |
+| `case` | case (material `r105_case`) | 13,598 |
+| `panel`, `body` | front panel (`r105_panel`), the radio inside (`r105_body`) | 4,612 / 732 |
+| `knob_channel`, `knob_volume`, `dial` | frequency-setting knob, power switch, frequency window (blue glass, no scale) | 548 / 114 / 390 |
+| `lid_closed`, `lid_open` | the lid (the open one keeps the hinge leaves) | 1,532 / 2,580 |
+| `plate_closed`, `plate_open` | the lid's instruction plate (`r105_plate`) | 10 each |
+
+Changes from the downloads:
+
+- Scaled to the real sets' largest side: R-107 375 mm (radiomuseum.org: 375 × 270 × 185 mm), R-105D 385 mm (Wikipedia: 365 × 385 × 230 mm). The downloads' other proportions differ from those figures and were kept.
+- The R-107's glass over the frequency window left out: it needs a transparent texture, and the window shows its scale without it.
+- FBX hierarchies and empties removed.
+
 ## Promo images
 
 `python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: two R-187P1s on a dark table. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
 
 ## Candidates not used
+
+The R-105D and R-107 came from a second search of Sketchfab (downloadable, CC BY); the R-123M (vehicle radio, CATholic) was the best of the rest.
 
 - **R-159** ("R_159_Russian military radio station" by stas_rost, CC BY 4.0): no textures (material colours only) and about 218k faces; it would need a low-poly version, merged materials and a frequency-dial radio window.
 - **Military Radio** (curichenkow): not a real radio. Its labels ("Р-213-67") are made up, and it is based on Simon Fuchs' paid tutorial model, whose redistribution terms are unclear.

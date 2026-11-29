@@ -2,7 +2,7 @@
 
 The ACRE2 radio implementation shared by all RUSR radios. A radio addon only adds its config, model and radio window picture.
 
-This addon started as a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0), renamed to `rusr`; the two mods don't depend on each other. It has been cut down to what ACRE2's own radios do: the mod adds Russian radio models, not new radio features. Batteries, swappable antennas, GPS, the M3TR's receive-only mode and our own vehicle racks were removed for that reason. Where this README names the MR3000P or the M3TR manpacks, it describes how M3TR Radio Suite uses a feature, as an example.
+This addon started as a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0), renamed to `rusr`; the two mods don't depend on each other. It has been cut down to what ACRE2's own radios do: the mod adds Russian radio models, not new radio features. Batteries, swappable antennas, GPS, the M3TR's receive-only mode and the M3TR's rack power and rack windows were removed for that reason. Racks themselves stay, cut down to what ACRE2's VRC-64 does for its PRC-77: they hold the manpacks in their radio stations. Where this README names the MR3000P or the M3TR manpacks, it describes how M3TR Radio Suite uses a feature, as an example.
 
 ## How it works
 
@@ -26,7 +26,7 @@ This addon started as a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0
 - Radio data: `channels` (array of channel hashes copied from the preset), `currentChannel` (from 0), `volume` (knob position 0-1; `getVolume` returns its cube as the gain), `radioOn` (0/1) and ACRE2's own `ACRE_INTERNAL_RADIOSPATIALIZATION`, which ACRE2 reads by name.
 - Presets (`fnc_registerPresets`): all radios share one channel plan (`script_component.hpp`), so a handheld and a manpack are in the same net by default. The four presets `default` to `default4` are on separate frequencies, so missions can give each side its own preset with `acre_api_fnc_setPreset`, as ACRE2's `setupMission` does for its own radios. Each channel hash holds every key ACRE2's signal code reads (`mode`, `frequencyTX/RX`, `power`, `modulation`, `encryption`, `TEK`, `trafficRate`, `syncLength`, `CTCSSTx/Rx`, `squelch`), so `getChannelData` returns the stored hash unless the FREQ or TONE page changed the channel.
 - `setChannelData` is a no-op. Presets can be changed with ACRE2's `acre_api_fnc_setPresetChannelField` before radios are created, because `initializeRadio` copies the channels from the preset and the channel keys are ACRE2's standard field names.
-- `fnc_getRadioConfig` maps a radio ID to its `CfgAcreComponents` class and caches it, because reception reads the receiver sensitivity many times a second.
+- `fnc_getRadioConfig` maps a radio or rack ID (CfgWeapons, or CfgVehicles for a rack) to its `CfgAcreComponents` class and caches it, because reception reads the receiver sensitivity many times a second.
 
 ### Reception
 
@@ -60,6 +60,13 @@ Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_P
 
 Each radio has a fixed antenna, like ACRE2's handhelds: an ACRE2 antenna component (gain data is ACRE2's, referenced by path) as its default component on connector 0. ACRE2's ground spike antenna (VHF30108) works with a radio that is listed in its antenna classes' `compatibleRadios[]` (`ACRE_243CM_VHF_TNC`, `ACRE_643CM_VHF_TNC`); ACRE2 then attaches it to connector 0, sets the radio state `externalAntennaConnected` and puts the default antenna back when it is disconnected.
 
+### Racks and stations
+
+- A rack is a `CfgAcreComponents` class inheriting `rusr_common_rackBase` plus a `CfgVehicles` class of the same name (base `ACRE_BaseRack`) with `RUSR_RADIO_IDS`, named `ACRE_RUSR_<RADIO>_RACK`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_RUSR_RACK}` at index 1), its antenna in `defaultComponents[]` and `rusr_radios[]`, the radio classes it takes.
+- A radio that fits a rack has a `{"Vehicle", CONNECTOR_RUSR_RACK}` connector at index 2. `CONNECTOR_RUSR_RACK` (101; M3TR Radio Suite uses 100) is our own type: ACRE2 only connects equal types, so our radios and ACRE2's racks never mix.
+- State, initialisation and the antenna are ACRE2's rack functions, wired in `rusr_common_rackBase` as ACRE2's VRC racks use them. `fnc_rackMountableRadio` (rack empty, radio in `rusr_radios[]`) and `fnc_rackMountRadio` (connects the rack's radio connector to the radio, so it uses the rack's antenna) are ours; ACRE2 detaches the radio itself on unmounting. A mounted radio keeps its own transmit power and window.
+- Stations (`rusr_common_stationBase`, a ThingX) are objects with an `AcreRacks` class: one rack, position `"external"` (usable from outside within ACRE2's 10 m), radio mounted and not removable. ACRE2 sets up a vehicle's racks only when a player gets in, so `XEH_postInit` sets up every station on the server with `acre_api_fnc_initVehicleRacks` (public), once a player is in the mission (it hands the setup to a player; a dedicated server starts without). ACRE2 adds its Racks menu to the class's ACE `ACE_MainActions` node, which `compat_ace` gives the stations.
+
 ### ACRE2 internals used
 
 ACRE2 has no public API for implementing radios; its own guide ("Creating New Radio") builds radios on these functions, all marked `Public: No`. This is a deliberate exception to the "public functions only" rule. Check them when updating ACRE2:
@@ -68,6 +75,7 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - `acre_sys_radio_fnc_canOpenRadio`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
 - `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
 - Antennas: gain files under `\idi\acre\addons\sys_antenna\binary\`; the radio state `externalAntennaConnected`
+- Racks: `acre_sys_rack_fnc_getMountedRadio`, and in config `getState`, `setState`, `initializeRack`, `attachComponent`; `acre_sys_components_fnc_attachComplexComponent`
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
 The code is our own implementation of that interface. ACRE2 and this mod are both GPL-3.0; code adapted from ACRE2 keeps its original author in the function header.

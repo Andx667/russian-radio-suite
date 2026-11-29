@@ -77,4 +77,44 @@ class CfgAcreComponents {
             };
         };
     };
+
+    class ACRE_BaseRack;
+
+    // Base of every RUSR rack, like ACRE2's VRC-64 for its PRC-77. State, initialisation and the
+    // antenna are ACRE2's rack functions, as its own racks use them; checking and mounting a radio
+    // is ours. A rack inherits this and sets its name, connectors[] ({"Antenna", ...},
+    // {"Radio", CONNECTOR_RUSR_RACK}), its antenna in defaultComponents[] and:
+    //   rusr_radios[] - the radios it takes (classnames)
+    class GVAR(rackBase0): ACRE_BaseRack {
+        class Interfaces;
+    };
+
+    class GVAR(rackBase): GVAR(rackBase0) {
+        rusr_radios[] = {};
+
+        class InterfaceClasses {
+            CfgAcreDataInterface = "DefaultRackInterface";
+            CfgAcreInteractInterface = "DefaultRadioInterface";
+            CfgAcreTransmissionInterface = "DefaultRadioInterface";
+            CfgAcrePhysicalInterface = "DefaultRadioInterface";
+        };
+
+        class Interfaces: Interfaces {
+            class CfgAcreDataInterface {
+                getState = "acre_sys_rack_fnc_getState";
+                setState = "acre_sys_rack_fnc_setState";
+                handleComponentMessage = "acre_sys_data_fnc_noApiSystemFunction";
+
+                initializeComponent = "acre_sys_rack_fnc_initializeRack";
+
+                attachComponent = "acre_sys_rack_fnc_attachComponent";
+                // ACRE2's rack code detaches the radio itself; empty entries skip the rack-specific
+                // calls instead of logging a "not defined" warning on every unmount
+                detachComponent = "";
+                unmountRadio = "";
+                mountableRadio = QFUNC(rackMountableRadio);
+                mountRadio = QFUNC(rackMountRadio);
+            };
+        };
+    };
 };

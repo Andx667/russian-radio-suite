@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="rusr">
+    <Package name="r105">
+        <Key ID="STR_rusr_r105_Antenna_DisplayName">
+            <English>R-105D Whip Antenna</English>
+            <German>R-105D-Stabantenne</German>
+        </Key>
+        <Key ID="STR_rusr_r105_DescriptionShort">
+            <English>Manpack radio</English>
+            <German>Tornisterfunkgerät</German>
+        </Key>
+        <Key ID="STR_rusr_r105_DisplayName">
+            <English>R-105D</English>
+            <German>R-105D</German>
+        </Key>
+        <Key ID="STR_rusr_r105_Station_DisplayName">
+            <English>R-105D Radio Station</English>
+            <German>R-105D-Funkstation</German>
+        </Key>
+    </Package>
+</Project>

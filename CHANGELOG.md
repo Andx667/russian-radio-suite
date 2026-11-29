@@ -13,6 +13,11 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* R-107 - Add the R-107 manpack as an ACRE2 radio (20-52 MHz, 1 W, channel knob and power switch in the radio window) and a placeable R-107 radio station with the radio in an ACRE2 rack by Andx
+* R-105D - Add the R-105D manpack as an ACRE2 radio (36-46.1 MHz, 1 W, channel knob and power switch in the radio window) and a placeable R-105D radio station with the radio in an ACRE2 rack by Andx
+
 ## [1.0.0] - 2026-11-29
 
 ### Added
