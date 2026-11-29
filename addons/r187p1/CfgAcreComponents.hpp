@@ -44,4 +44,13 @@ class CfgAcreComponents {
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_short_gain.aba";
         compatibleRadios[] = {QUOTE(RADIO_CLASS)};
     };
+
+    // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
+    // AN/PRC-148 and PRC-152: both are TNC like its antenna connector
+    class ACRE_243CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
+    class ACRE_643CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
 };

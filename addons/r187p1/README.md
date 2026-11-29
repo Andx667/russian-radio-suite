@@ -7,7 +7,7 @@ The R-187P1 Azart handheld radio, built on `rusr_common` (see its README, *Addin
 - `ACRE_RUSR_R187P1` (`CfgWeapons`, `ACRE_BaseRadio`) with its 512 ID classes, and the ACRE2 component of the same name in `CfgAcreComponents.hpp`. `rusr_r187p1_item` is its ground holder for Eden and Zeus.
 - Values from the real radio where they are published (see the user docs): band 27-520 MHz, 4 W. Receiver figures aren't published; it has the AN/PRC-148's.
 - `rusr_volumeIsPower`: the knob on top is volume and power, the radio has no channel knob (the real one has an up/down switch on its side, here the ▲ / ▼ keys).
-- Its antenna is `rusr_r187p1_antenna`, an ACRE2 antenna component on connector 0 (`defaultComponents[]`), fixed like ACRE2's handheld antennas; the real radio's three swappable antennas aren't modelled.
+- Its antenna is `rusr_r187p1_antenna`, an ACRE2 antenna component on connector 0 (`defaultComponents[]`), fixed like ACRE2's handheld antennas; the real radio's three swappable antennas aren't modelled. The radio adds itself to `compatibleRadios[]` of ACRE2's ground spike antenna classes (`ACRE_243CM_VHF_TNC`, `ACRE_643CM_VHF_TNC`), so it connects to the ground spike antenna like ACRE2's handhelds.
 
 ## Radio window
 
