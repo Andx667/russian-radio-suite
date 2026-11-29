@@ -5,7 +5,7 @@
  * decimal, e.g. 2503 for 250.3) or 0 for off, and confirm with ENT. Only the standard tones
  * (CTCSS_TONES) are accepted. The tone is both sent and required to hear a transmission. Like the
  * frequency it is synced radio state ("tones", [channel index, Hz] pairs), applied to the channel's
- * data by applyTransmitPower. Clear deletes the last digit, and with nothing typed goes back home.
+ * data by applyChannelSettings. Clear deletes the last digit, and with nothing typed goes back home.
  * See menuHome for the events.
  *
  * Arguments:

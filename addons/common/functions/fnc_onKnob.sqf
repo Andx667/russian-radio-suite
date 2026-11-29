@@ -1,12 +1,11 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Turns a knob on the radio dialog: left click turns it up, right click down. The power knob
- * (mode switch) steps OFF, RX (receive only, radio state rxOnly) and RX-TX. On radios with
+ * Turns a knob on the radio dialog: left click turns it up, right click down. On radios with
  * rusr_volumeIsPower, volume all the way down switches the radio off.
  *
  * Arguments:
- * 0: Knob, "channel", "volume" or "power" <STRING>
+ * 0: Knob, "channel" or "volume" <STRING>
  * 1: Mouse button <NUMBER>
  *
  * Return Value:
@@ -42,17 +41,6 @@ switch (_knob) do {
         private _new = ((_channel + _step) max 0) min _last;
         if (_new == _channel) exitWith {};
         ["setCurrentChannel", _new] call acre_sys_data_fnc_guiDataEvent;
-        ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
-    };
-    case "power": {
-        // OFF, RX (receive only), RX-TX. Switching on from OFF passes RX first, like the real switch.
-        private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
-        private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
-        private _position = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select _on;
-        private _new = ((_position + _step) max 0) min 2;
-        if (_new == _position) exitWith {};
-        if (_new > 0) then {[_radioId, "setState", ["rxOnly", _new == 1]] call acre_sys_data_fnc_dataEvent};
-        if ((_new > 0) != _on) then {["setOnOffState", parseNumber (_new > 0)] call acre_sys_data_fnc_guiDataEvent};
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
     };
 };

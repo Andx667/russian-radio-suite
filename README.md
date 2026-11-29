@@ -16,7 +16,7 @@ Documentation: <https://andx667.github.io/russian-radio-suite/>
 - R-159: Soviet VHF-FM manpack, frequency set on the panel's dials, no display or menus
 - R-187P1 Azart: Russian handheld
 - A third radio from "Military Radio" by curichenkow, once identified
-- Swappable antennas where the models allow it, inventory items and props for Eden and Zeus
+- Working with ACRE2's own features (presets, frequencies, CTCSS, loudspeaker, ground spike antenna), inventory items and props for Eden and Zeus
 
 ## Contributing
 

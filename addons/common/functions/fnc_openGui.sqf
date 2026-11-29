@@ -22,14 +22,7 @@ params ["_radioId"];
 
 if !([_radioId] call acre_sys_radio_fnc_canOpenRadio) exitWith {false};
 
-// A mounted radio opens the window its rack names for it (e.g. the radio in a vehicle mount);
-// otherwise, or if the rack names none, the radio's own window.
 private _guiConfig = [_radioId] call FUNC(getRadioConfig);
-private _rackId = [_radioId] call acre_sys_rack_fnc_getRackFromRadio;
-if (_rackId != "") then {
-    private _entry = ([_rackId] call FUNC(getRadioConfig)) >> "rusr_radios" >> configName _guiConfig;
-    if (getText (_entry >> "rusr_dialog") != "") then {_guiConfig = _entry};
-};
 
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;

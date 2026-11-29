@@ -3,7 +3,7 @@
 Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs inside large modsets next to other mods and must load cleanly beside them; other mods and missions should be able to build on it.
 
 - **Prefix**: `rusr` (globals `rusr_<component>_*`, classnames `rusr_*`)
-- **ACRE2 radio and rack classnames** start with `ACRE_RUSR_` (e.g. `ACRE_RUSR_R159`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `rusr_`.
+- **ACRE2 radio classnames** start with `ACRE_RUSR_` (e.g. `ACRE_RUSR_R159`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `rusr_`.
 - **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/russian-radio-suite/>)
 - **Hard dependencies**: CBA_A3, ACRE2
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md` once imported):
@@ -11,7 +11,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
   - R-187P1 Azart: "R-187P1 Azart - Handheald Combat Radio" by Unreal Nick, CC BY 4.0 — Russian handheld
   - "Military Radio" by curichenkow, CC Attribution — which real radio it shows is still to be identified
   In-game names use the real designations (R-159, R-187P1), like ACRE2 (e.g. AN/PRC-152).
-- **Origin**: `addons/common` is a copy of M3TR Radio Suite's `m3trs_common` (1.0.0), renamed; the two mods don't depend on each other. Rack connector type 101 (M3TRS uses 100).
+- **Origin**: `addons/common` is a copy of M3TR Radio Suite's `m3trs_common` (1.0.0), renamed and cut down to ACRE2's own feature set; the two mods don't depend on each other.
 
 ## Guiding principles
 

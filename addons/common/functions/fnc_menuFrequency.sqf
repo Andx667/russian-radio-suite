@@ -4,7 +4,7 @@
  * FREQ page of the radio menu: type the current channel's new frequency as six digits (MHz with
  * three decimals, e.g. 045500 for 45.500) and confirm with ENT. It must lie in the radio's band
  * (rusr_frequencyMin/Max). The change is the radio's "frequencies" state, synced to every machine
- * and applied to the channel's data by applyTransmitPower, for TX and RX alike. Clear deletes the
+ * and applied to the channel's data by applyChannelSettings, for TX and RX alike. Clear deletes the
  * last digit, and with nothing typed goes back home. See menuHome for the events.
  *
  * Arguments:

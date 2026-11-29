@@ -68,25 +68,12 @@ if (acre_sys_core_interference && {count _eventData > 1}) then {
 };
 
 private _sensitivity = getNumber (([_radioId] call FUNC(getRadioConfig)) >> "sensitivityMin");
-// Without an antenna only close signals get through, unless racked (the rack's antenna is used) or
-// connected to ACRE2's ground spike antenna
-private _antenna = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
-private _rackPower = [_radioId, "getState", "rackPower"] call acre_sys_data_fnc_dataEvent;
-private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
-if (!isNil "_antenna" && {_antenna == ""} && {isNil "_rackPower" || {_rackPower <= 0}} && {isNil "_groundSpike" || {!(_groundSpike select 0)}}) then {
-    _sensitivity = _sensitivity + NO_ANTENNA_RX_PENALTY;
-};
 if (_dbm < _sensitivity + (_rx getVariable ["squelch", 0])) exitWith {
     [_radioId, false] call FUNC(setReceiving);
     []
 };
 
-// For the LINK menu page. The GPS position report is taken once at the start of a transmission,
-// as the real radios send it; the transmitter's radio data is synced, so it costs no traffic.
+// For the LINK menu page
 [_radioId, "signal", _dbm] call acre_sys_data_fnc_setScratchData;
-if (!([_radioId, "receiving", false] call acre_sys_data_fnc_getScratchData) || {[_radioId, "heardId", ""] call acre_sys_data_fnc_getScratchData != _txId}) then {
-    [_radioId, "heardId", _txId] call acre_sys_data_fnc_setScratchData;
-    [_radioId, "heardPosition", [_txId] call FUNC(getGpsPosition)] call acre_sys_data_fnc_setScratchData;
-};
 [_radioId, true] call FUNC(setReceiving);
 [_best]

@@ -1,49 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="rusr">
     <Package name="common">
-        <Key ID="STR_rusr_common_AntennaRemovedForGroundSpike">
-            <English>%1 removed to connect the ground spike antenna</English>
-            <German>%1 abgenommen, um die BBA anzuschließen</German>
-        </Key>
-        <Key ID="STR_rusr_common_AttachItem">
-            <English>Attach %1</English>
-            <German>%1 anbringen</German>
-        </Key>
         <Key ID="STR_rusr_common_ChannelDescription">
             <English>Channel %1</English>
             <German>Kanal %1</German>
-        </Key>
-        <Key ID="STR_rusr_common_GroundSpikeConnected">
-            <English>Connected to the ground spike antenna</English>
-            <German>An der BBA angeschlossen</German>
-        </Key>
-        <Key ID="STR_rusr_common_NoGpsAntenna">
-            <English>No GPS antenna to attach</English>
-            <German>Keine GPS-Antenne zum Anbringen</German>
-        </Key>
-        <Key ID="STR_rusr_common_NoSpareAntenna">
-            <English>No antenna to attach</English>
-            <German>Keine Antenne zum Anbringen</German>
-        </Key>
-        <Key ID="STR_rusr_common_Off">
-            <English>Off</English>
-            <German>Aus</German>
-        </Key>
-        <Key ID="STR_rusr_common_On">
-            <English>On</English>
-            <German>Ein</German>
-        </Key>
-        <Key ID="STR_rusr_common_Power">
-            <English>Power</English>
-            <German>Betrieb</German>
-        </Key>
-        <Key ID="STR_rusr_common_ReceiveOnly">
-            <English>Receive only</English>
-            <German>Nur Empfang</German>
-        </Key>
-        <Key ID="STR_rusr_common_RemoveItem">
-            <English>Remove %1</English>
-            <German>%1 abnehmen</German>
         </Key>
     </Package>
 </Project>

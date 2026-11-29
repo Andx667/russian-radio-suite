@@ -12,11 +12,6 @@
 #define PRESET_SPACING 8
 #define CHANNEL_SPACING 0.5
 
-// Without an antenna the radio works only at very short range: it transmits with this power
-// (mW) and its receiver is this much (dB) less sensitive. Racked radios use the rack's antenna.
-#define NO_ANTENNA_POWER 5
-#define NO_ANTENNA_RX_PENALTY 40
-
 // How often (seconds) the open radio dialog's LCD is updated
 #define LCD_REFRESH_INTERVAL 0.25
 

@@ -26,38 +26,23 @@ PREP(handleMultipleTransmissions);
 PREP(handlePTTDown);
 PREP(handlePTTUp);
 
-// ACRE2 rack interface
-PREP(rackMountableRadio);
-PREP(rackMountRadio);
-PREP(rackUnmountRadio);
-
 // ACRE2 interact interface
 PREP(openGui);
 PREP(closeGui);
 
 // Internal
-PREP(applyTransmitPower);
-PREP(attachAntenna);
-PREP(attachGpsAntenna);
-PREP(getCarriedRadios);
-PREP(getGpsPosition);
-PREP(giveItem);
+PREP(applyChannelSettings);
 PREP(menuAntenna);
 PREP(menuAudio);
 PREP(menuChannel);
 PREP(menuFrequency);
-PREP(menuGps);
 PREP(menuHome);
 PREP(menuKey);
 PREP(menuLink);
 PREP(menuTone);
 PREP(onKey);
-PREP(removeAntenna);
-PREP(removeGpsAntenna);
 PREP(getRadioConfig);
 PREP(registerPresets);
 PREP(setReceiving);
 PREP(renderGui);
 PREP(onKnob);
-PREP(onConnector);
-PREP(onGroundSpike);
