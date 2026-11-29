@@ -8,7 +8,7 @@ The R-187P1 Azart handheld radio, built on `rusr_common` (see its README, *Addin
 - Values from the real radio where they are published (see the user docs): band 27-520 MHz, 4 W, GPS built in. Receiver figures aren't published; it has the AN/PRC-148's.
 - `rusr_volumeIsPower`: the knob on top is volume and power, the radio has no channel knob (the real one has an up/down switch on its side, here the ▲ / ▼ keys).
 - `rusr_antenna` is `rusr_r187p1_antenna`, an ACRE2 antenna component only, not an item: the radio has to name an antenna, or it counts as having none and sends with 5 mW. Swappable antennas (the real radio has three) need it as an item too, plus the connector button in the window.
-- No battery (`rusr_battery`), so it ignores the battery setting.
+- No battery by design: no `rusr_battery`, so it ignores the battery setting and never runs empty, and its BAT menu page shows NOT IN USE.
 
 ## Radio window
 
