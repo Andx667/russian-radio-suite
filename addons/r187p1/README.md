@@ -15,7 +15,7 @@ The R-187P1 Azart handheld radio, built on `rusr_common` (see its README, *Addin
 
 - The screen is a colour TFT, so the LCD controls use a plain white font (`rusr_r187p1_ScreenText`) instead of common's segment font. The build blanks the screen in the picture; the dialog draws a black screen under the controls and a blue one, with the radio's top bar, while the radio is on (one per layout, `home` and `menu`, because `renderGui` shows a control only on its own layout).
 - The display region is the `display` object's (a `buttons` entry in the build), because the build's display search only finds the grey LCDs of M3TR Radio Suite's radios.
-- Keys: the soft keys under MENU and EXIT turn pages and clear, ▲ / ▼ step channels on the home page, green is enter, red goes home, the number keys type (`rusr_keyActions[]`).
+- Keys: the soft key under MENU enters the menu and the one under EXIT leaves it, ▲ / ▼ step channels on the home page and turn the menu pages in the menu, green is enter, red deletes the last typed digit, the number keys type (`rusr_keyActions[]`).
 
 ## Model
 

@@ -28,12 +28,12 @@ class GVAR(ScreenText): EGVAR(common,LcdText) {
 
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     rusr_keys[] = GUI_KEYS;
-    // Soft keys as labelled on the screen (MENU turns the pages, EXIT clears or goes home), the
-    // arrows step through the channels on the home page and turn the pages elsewhere, call is
-    // enter, end goes home, the number keys type (see common's menuKey)
+    // Soft keys as labelled on the screen (MENU enters the menu, EXIT leaves it), the arrows step
+    // through the channels on the home page and turn the menu pages in the menu, call (green) is
+    // enter, end (red) deletes the last typed digit, the number keys type (see common's menuKey)
     rusr_keyActions[] = {
-        {"menu", "next", ""}, {"up", "up", ""}, {"exit", "clear", ""},
-        {"call", "enter", ""}, {"down", "down", ""}, {"end", "home", ""},
+        {"menu", "menu", ""}, {"up", "up", ""}, {"exit", "home", ""},
+        {"call", "enter", ""}, {"down", "down", ""}, {"end", "clear", ""},
         {"1", "", "1"}, {"2", "", "2"}, {"3", "", "3"},
         {"4", "", "4"}, {"5", "", "5"}, {"6", "", "6"},
         {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"},
@@ -82,9 +82,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdSquelch: GVAR(ScreenText) {LCD_POS(0.04,0.62,0.6,0.08); rusr_field = "squelch"; rusr_format = "CTCSS %1";};
         class LcdSignal: GVAR(ScreenText) {LCD_POS(0.5,0.62,0.46,0.08); style = 1; rusr_field = "signal"; rusr_format = "SIG %1";};
         class LcdOwn: GVAR(ScreenText) {LCD_POS(0.04,0.72,0.92,0.08); rusr_field = "own"; rusr_format = "ID %1";};
-        // Soft key labels above the left and right soft keys
+        // Soft key label above the left soft key, which enters the menu
         class LcdMenu: GVAR(ScreenText) {LCD_POS(0.04,0.89,0.45,0.09); text = "MENU";};
-        class LcdExit: LcdMenu {LCD_POS(0.5,0.89,0.46,0.09); style = 1; text = "EXIT";};
 
         // Menu pages: title and page number, a large line, a small line and a hint
         class MenuTitle: GVAR(ScreenText) {LCD_POS(0.04,0.01,0.6,0.09); rusr_page = "menu"; rusr_field = "title";};
@@ -92,8 +91,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class MenuLine1: MenuTitle {LCD_POS(0.04,0.22,0.92,0.16); rusr_field = "line1";};
         class MenuLine2: MenuTitle {LCD_POS(0.04,0.42,0.92,0.09); rusr_field = "line2";};
         class MenuHint: MenuTitle {LCD_POS(0.04,0.66,0.92,0.08); rusr_field = "hint";};
-        class MenuNext: MenuTitle {LCD_POS(0.04,0.89,0.45,0.09); rusr_field = ""; text = "MENU";};
-        class MenuExit: MenuNext {LCD_POS(0.5,0.89,0.46,0.09); style = 1; text = "EXIT";};
+        // Soft key label above the right soft key, which leaves the menu
+        class MenuExit: MenuTitle {LCD_POS(0.5,0.89,0.46,0.09); style = 1; rusr_field = ""; text = "EXIT";};
 
         // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};

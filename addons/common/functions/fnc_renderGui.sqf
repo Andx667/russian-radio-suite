@@ -41,7 +41,9 @@ private _layout = ["menu", "home"] select (GVAR(menuPage) == "home");
 private _fields = createHashMap;
 if (_on) then {
     _fields = ["render"] call (GVAR(menuPages) get GVAR(menuPage));
-    _fields set ["number", format ["%1/%2", (GVAR(menuOrder) find GVAR(menuPage)) + 1, count GVAR(menuOrder)]];
+    // The menu pages' position, without the home page
+    private _pages = GVAR(menuOrder) - ["home"];
+    _fields set ["number", format ["%1/%2", (_pages find GVAR(menuPage)) + 1, count _pages]];
     if (GVAR(menuMessage) != "") then {_fields set ["hint", GVAR(menuMessage)]};
 };
 {
