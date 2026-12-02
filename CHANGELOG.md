@@ -13,7 +13,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-11-29
+## [1.0.0] - 2026-12-02
 
 ### Added
 
