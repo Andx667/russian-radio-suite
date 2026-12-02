@@ -29,8 +29,8 @@ class CfgAcreComponents {
         rusr_transmitPower = 1000;
         rusr_frequencyMin = 20;
         rusr_frequencyMax = 52;
-        // The power switch is volume and power: off at the bottom of the volume knob
-        rusr_volumeIsPower = 1;
+        // The volume knob is the power switch: a click switches the radio on or off
+        rusr_powerSwitch = 1;
     };
 
     // The radio's whip, fixed like ACRE2's PRC-77 antenna (the model has none yet). Gain: ACRE2's

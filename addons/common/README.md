@@ -15,6 +15,7 @@ This addon started as a copy of M3TR Radio Suite's `m3trs_common` (version 1.0.0
    - `rusr_transmitPower`: transmit power in mW for its presets
    - `rusr_frequencyMin` / `rusr_frequencyMax`: its band in MHz, for the FREQ menu page
    - `rusr_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
+   - `rusr_powerSwitch`: 1 if the volume knob is a two-position power switch (the manpacks): any click switches the radio on or off and the volume keeps its value, so the radio comes back at the volume it had. The switch shows knob picture 0 when off and 1 when on.
    - `rusr_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
 4. Dialog: inherits `rusr_common_RadioDialog`, with a picture, LCD controls (`rusr_common_LcdText`, `LcdSegment`, `LcdBar`, placed with `LCD_POS`), `rusr_common_Knob` controls and the key area (`rusr_common_KeyArea`, `KeyPressed`, `rusr_keys[] = GUI_KEYS`), all placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, ...); a radio only adds the controls it has.
 

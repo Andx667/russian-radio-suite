@@ -2,7 +2,8 @@
 /*
  * Author: Andx
  * Turns a knob on the radio dialog: left click turns it up, right click down. On radios with
- * rusr_volumeIsPower, volume all the way down switches the radio off.
+ * rusr_volumeIsPower, volume all the way down switches the radio off. On radios with
+ * rusr_powerSwitch, the volume knob is a power switch: any click switches the radio on or off.
  *
  * Arguments:
  * 0: Knob, "channel" or "volume" <STRING>
@@ -24,6 +25,13 @@ private _radioId = GVAR(currentRadioId);
 
 switch (_knob) do {
     case "volume": {
+        // A two-position switch: stepping the volume behind an unchanging picture would leave the
+        // radio on but nearly silent after the first click
+        if (getNumber (([_radioId] call FUNC(getRadioConfig)) >> "rusr_powerSwitch") == 1) exitWith {
+            private _on = [_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent;
+            ["setOnOffState", 1 - _on] call acre_sys_data_fnc_guiDataEvent;
+            ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
+        };
         private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
         // Snap to whole knob steps, so a default volume between steps can't land just above off
         private _new = (((round (_volume / VOLUME_STEP) + _step) * VOLUME_STEP) max 0) min 1;

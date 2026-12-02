@@ -12,6 +12,8 @@ class CfgAcreComponents {
     //   rusr_transmitPower   - transmit power in mW, for its presets
     //   rusr_frequencyMin/Max - its band in MHz, for frequencies entered on the FREQ menu page
     //   rusr_volumeIsPower   - 1 if turning the volume to zero switches the radio off
+    //   rusr_powerSwitch     - 1 if the volume knob is a power switch instead: a click switches
+    //                          the radio on or off, the volume stays as it is
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         rusr_isRadio = 1;
@@ -20,6 +22,7 @@ class CfgAcreComponents {
         rusr_frequencyMin = 30;
         rusr_frequencyMax = 512;
         rusr_volumeIsPower = 0;
+        rusr_powerSwitch = 0;
         rusr_knobImages = "";
 
         class InterfaceClasses {

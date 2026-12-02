@@ -113,8 +113,8 @@ R187P1_OBJECTS = ("body", "keypad", "display", "connector", "antenna", "knob")
 
 # The manpacks (R-107, R-105D): one entity each, with the lid twice, closed (the radio carried or
 # on the ground) and open (the station). Both have the frequency-setting knob as the channel knob
-# (8 channels, a full turn) and the power switch as volume and power (rusr_volumeIsPower): off at
-# position 0, on for the five volume positions, which the switch doesn't show. The frequency
+# (8 channels, a full turn) and the power switch as the volume knob (rusr_powerSwitch): it only
+# switches the radio, frame 0 off and 1 on (frames 2-5 repeat on and aren't used). The frequency
 # window is the display region, where the dialog shows the channel's frequency.
 CHANNEL_ANGLES = [-45 * i for i in range(8)]
 R107_OBJECTS = ("case", "details", "dial", "knob_channel", "knob_volume")

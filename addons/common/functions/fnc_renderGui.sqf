@@ -65,11 +65,12 @@ if (_on) then {
 // knobs a radio doesn't have.
 private _knobImages = getText (GVAR(currentGuiConfig) >> "rusr_knobImages");
 if (_knobImages != "") then {
+    private _volumePosition = [round (_volume / VOLUME_STEP), parseNumber _on] select (getNumber (GVAR(currentGuiConfig) >> "rusr_powerSwitch") == 1);
     {
         _x params ["_idc", "_knob", "_position"];
         (_display displayCtrl _idc) ctrlSetText format [_knobImages, _knob, _position];
     } forEach [
         [IDC_CHANNEL_PICTURE, "channel", _channel],
-        [IDC_VOLUME_PICTURE, "volume", round (_volume / VOLUME_STEP)]
+        [IDC_VOLUME_PICTURE, "volume", _volumePosition]
     ];
 };
