@@ -81,7 +81,7 @@ Imported through Blender's Sketchfab integration; textures written out as PNG wi
 
 Changes from the downloads:
 
-- Scaled to the real sets' largest side: R-107 375 mm (radiomuseum.org: 375 × 270 × 185 mm), R-105D 385 mm (Wikipedia: 365 × 385 × 230 mm). The downloads' other proportions differ from those figures and were kept.
+- Scaled to about the real sets' size (R-107: radiomuseum.org, 375 × 270 × 185 mm; R-105D: Wikipedia, 365 × 385 × 230 mm). The downloads' proportions differ from those figures and were kept, so with the lid closed the models measure 404 × 219 × 329 mm (R-107) and 435 × 195 × 295 mm (R-105D), as in the table above.
 - The R-107's glass over the frequency window left out: it needs a transparent texture, and the window shows its scale without it.
 - FBX hierarchies and empties removed.
 
