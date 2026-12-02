@@ -4,6 +4,7 @@
         <Key ID="STR_rusr_common_ChannelDescription">
             <English>Channel %1</English>
             <German>Kanal %1</German>
+            <Russian>Канал %1</Russian>
         </Key>
     </Package>
 </Project>
