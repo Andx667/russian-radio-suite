@@ -18,6 +18,6 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Added
 
 * R-187P1 - Add the R-187P1 Azart handheld as an ACRE2 radio (27-520 MHz, 4 W, radio window with its keypad and colour screen, ground spike antenna) by Andx
-* R-107 - Add the R-107 manpack as an ACRE2 radio (20-52 MHz, 1 W, channel knob and power switch in the radio window) and a placeable R-107 radio station with the radio in an ACRE2 rack by Andx
-* R-105D - Add the R-105D manpack as an ACRE2 radio (36-46.1 MHz, 1 W, channel knob and power switch in the radio window) and a placeable R-105D radio station with the radio in an ACRE2 rack by Andx
+* R-107 - Add the R-107 manpack as an ACRE2 radio (20-52 MHz, 1 W, channel knob and power switch in the radio window, ground spike antenna) and a placeable R-107 radio station with the radio in an ACRE2 rack by Andx
+* R-105D - Add the R-105D manpack as an ACRE2 radio (36-46.1 MHz, 1 W, channel knob and power switch in the radio window, ground spike antenna) and a placeable R-105D radio station with the radio in an ACRE2 rack by Andx
 * Main - Add Russian translations of the item names by Andx

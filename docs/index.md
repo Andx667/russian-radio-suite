@@ -12,5 +12,5 @@
 - Radio stations: the R-107 and R-105D standing on the ground with the radio in an ACRE2 rack, for Eden and Zeus (used through ACE3's interaction menu); the racks also fit vehicles
 - R-187P1 radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, antenna and link status
 - Four presets on separate frequencies, so missions can [give each side its own](r187p1.md#channels-and-sides), as ACRE2 does for its radios
-- Connects to ACRE2's ground spike antenna, like ACRE2's handhelds
+- All three radios connect to ACRE2's ground spike antenna, like ACRE2's handhelds and AN/PRC-77
 - Inventory items and placeable items for Eden and Zeus
