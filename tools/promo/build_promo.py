@@ -26,11 +26,14 @@ import build_models as bm  # noqa: E402
 
 IMG = os.path.join(bm.ROOT, "img")
 FONT = r"C:\Windows\Fonts\bahnschrift.ttf"
-TITLE, SUBTITLE = "RUSSIAN RADIO SUITE", "R-187P1 Azart for ACRE2"
+TITLE, SUBTITLE = "RUSSIAN RADIO SUITE", "R-187P1, R-107 and R-105D for ACRE2"
 
 # Scene items -> parts, taken from the model specs
 ITEMS = {
     "r187p1": bm.MODELS["r187p1"]["parts"],
+    # The manpacks with their lids open (the stations), so their panels show
+    "r107": bm.MODELS["r107_station"]["parts"],
+    "r105": bm.MODELS["r105_station"]["parts"],
 }
 
 
