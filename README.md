@@ -8,6 +8,9 @@
     <a href="https://github.com/Andx667/russian-radio-suite/issues">
         <img src="https://img.shields.io/github/issues-raw/Andx667/russian-radio-suite.svg?style=flat-square&label=Issues" alt="Russian Radio Suite Issues">
     </a>
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849568753">
+        <img src="https://img.shields.io/steam/downloads/3849568753.svg?style=flat-square&label=Downloads" alt="Russian Radio Suite Downloads">
+    </a>
     <a href="https://github.com/Andx667/russian-radio-suite/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Russian Radio Suite License">
     </a>
@@ -23,6 +26,7 @@ __Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 A
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/russian-radio-suite/>
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3849568753>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features

@@ -2,6 +2,8 @@
 
 **Russian Radio Suite** (RUSR) adds Russian radio models to ACRE2: the [R-187P1 Azart](r187p1.md) handheld and the [R-107](r107.md) and [R-105D](r105.md) manpacks. It works with ACRE2's own features and doesn't add new ones.
 
+Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849568753). The project is entirely open-source and any contributions are welcome.
+
 !!! info "Requirements"
     Russian Radio Suite requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest) and [ACRE2](https://github.com/IDI-Systems/acre2/releases/latest). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction and the radio stations' racks.
 
