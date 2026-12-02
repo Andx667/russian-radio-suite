@@ -48,4 +48,4 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 
 ## License
 
-Russian Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The model and textures are based on an asset licensed CC BY 4.0, see [Credits](#credits).
+Russian Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).
