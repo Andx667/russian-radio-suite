@@ -3,23 +3,23 @@
     <Package name="r107">
         <Key ID="STR_rusr_r107_Antenna_DisplayName">
             <English>R-107 Whip Antenna</English>
-            <German>R-107-Stabantenne</German>
             <Russian>Штыревая антенна Р-107</Russian>
+            <German>R-107-Stabantenne</German>
         </Key>
         <Key ID="STR_rusr_r107_DescriptionShort">
             <English>Manpack radio</English>
-            <German>Tornisterfunkgerät</German>
             <Russian>Ранцевая радиостанция</Russian>
+            <German>Tornisterfunkgerät</German>
         </Key>
         <Key ID="STR_rusr_r107_DisplayName">
             <English>R-107</English>
-            <German>R-107</German>
             <Russian>Р-107</Russian>
+            <German>R-107</German>
         </Key>
         <Key ID="STR_rusr_r107_Station_DisplayName">
             <English>R-107 Radio Station</English>
-            <German>R-107-Funkstation</German>
             <Russian>Радиостанция Р-107 (развёрнутая)</Russian>
+            <German>R-107-Funkstation</German>
         </Key>
     </Package>
 </Project>

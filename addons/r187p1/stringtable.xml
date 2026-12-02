@@ -3,18 +3,18 @@
     <Package name="r187p1">
         <Key ID="STR_rusr_r187p1_Antenna_DisplayName">
             <English>R-187P1 Stub Antenna</English>
-            <German>R-187P1-Stummelantenne</German>
             <Russian>Короткая антенна Р-187П1</Russian>
+            <German>R-187P1-Stummelantenne</German>
         </Key>
         <Key ID="STR_rusr_r187p1_DescriptionShort">
             <English>Handheld radio</English>
-            <German>Handfunkgerät</German>
             <Russian>Портативная радиостанция</Russian>
+            <German>Handfunkgerät</German>
         </Key>
         <Key ID="STR_rusr_r187p1_DisplayName">
             <English>R-187P1 Azart</English>
-            <German>R-187P1 Azart</German>
             <Russian>Р-187П1 «Азарт»</Russian>
+            <German>R-187P1 Azart</German>
         </Key>
     </Package>
 </Project>

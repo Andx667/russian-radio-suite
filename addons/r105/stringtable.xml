@@ -3,23 +3,23 @@
     <Package name="r105">
         <Key ID="STR_rusr_r105_Antenna_DisplayName">
             <English>R-105D Whip Antenna</English>
-            <German>R-105D-Stabantenne</German>
             <Russian>Штыревая антенна Р-105Д</Russian>
+            <German>R-105D-Stabantenne</German>
         </Key>
         <Key ID="STR_rusr_r105_DescriptionShort">
             <English>Manpack radio</English>
-            <German>Tornisterfunkgerät</German>
             <Russian>Ранцевая радиостанция</Russian>
+            <German>Tornisterfunkgerät</German>
         </Key>
         <Key ID="STR_rusr_r105_DisplayName">
             <English>R-105D</English>
-            <German>R-105D</German>
             <Russian>Р-105Д</Russian>
+            <German>R-105D</German>
         </Key>
         <Key ID="STR_rusr_r105_Station_DisplayName">
             <English>R-105D Radio Station</English>
-            <German>R-105D-Funkstation</German>
             <Russian>Радиостанция Р-105Д (развёрнутая)</Russian>
+            <German>R-105D-Funkstation</German>
         </Key>
     </Package>
 </Project>
