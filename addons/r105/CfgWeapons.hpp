@@ -12,6 +12,13 @@ class CfgWeapons {
         descriptionShort = CSTRING(DescriptionShort);
         model = QPATHTOF(data\rusr_r105.p3d);
         picture = QPATHTOF(data\ui\rusr_r105_ca.paa);
+        // ACE3 arsenal stats, shown by ACRE2's ace_interact: band in Hz (as in
+        // CfgAcreComponents.hpp), power in mW, range as text like ACRE2's own radios
+        acre_arsenalStats_frequencyMin = 36e6;
+        acre_arsenalStats_frequencyMax = 46.1e6;
+        acre_arsenalStats_transmitPower = 1000;
+        acre_arsenalStats_effectiveRange = "2-3km (1-2km)";
+        acre_arsenalStats_externalSpeaker = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             // As ACRE2's AN/PRC-77; backpack only, like it
             mass = 120;
