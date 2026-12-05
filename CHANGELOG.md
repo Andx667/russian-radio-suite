@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
 ### Fixed
 
 * R-187P1, R-107, R-105D - Fix the ACE arsenal showing "?" for the radios' frequency range and transmit power, no effective range, and "No" for the external speaker (#1) by Andx
