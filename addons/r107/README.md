@@ -12,7 +12,7 @@ The R-107 manpack and its radio station, built on `rusr_common` (see its README,
 
 ## Station
 
-- `ACRE_RUSR_R107_RACK`: the rack (`CfgAcreComponents`, base `rusr_common_rackBase`, and `CfgVehicles` with its ID classes). It takes only the R-107 and has the same whip.
+- `ACRE_RUSR_R107_RACK`: the rack (`CfgAcreComponents`, base `rusr_common_rackBase`, and `CfgVehicles` with its ID classes). It takes only the R-107. It has no antenna of its own: ACRE2 attaches a rack's antennas only from the vehicle's `AcreRacks` entry or `acre_api_fnc_addRackToVehicle`'s components, so the mounted radio keeps its own whip (ACRE2 finds a mounted radio's antenna through the rack), as ACRE2's radios do in its racks. Its `displayName` ("R-107 Rack") is the second half of ACRE2's Racks menu entry, "<rack name> (<displayName>)"; the station's rack name is the radio's.
 - `rusr_r107_station` (base `rusr_common_stationBase`): the set with its lid open and one rack (`AcreRacks`, `"external"`, R-107 mounted, not removable). common sets it up on the server.
 
 ## Radio window

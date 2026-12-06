@@ -16,6 +16,11 @@
             <Russian>Р-105Д</Russian>
             <German>R-105D</German>
         </Key>
+        <Key ID="STR_rusr_r105_Rack_DisplayName">
+            <English>R-105D Rack</English>
+            <Russian>Стойка Р-105Д</Russian>
+            <German>R-105D-Rack</German>
+        </Key>
         <Key ID="STR_rusr_r105_Station_DisplayName">
             <English>R-105D Radio Station</English>
             <Russian>Радиостанция Р-105Д (развёрнутая)</Russian>

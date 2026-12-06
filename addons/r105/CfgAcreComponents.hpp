@@ -41,18 +41,18 @@ class CfgAcreComponents {
         connector = CONNECTOR_TNC;
         height = 1.5;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\AT-271_gain.aba";
-        compatibleRadios[] = {QUOTE(RADIO_CLASS), QUOTE(RACK_CLASS)};
+        compatibleRadios[] = {QUOTE(RADIO_CLASS)};
     };
 
-    // The station's rack: holds the radio and gives it the same whip, like ACRE2's VRC-64 for the PRC-77
+    // The station's rack. The mounted radio keeps its own whip, as ACRE2's radios do in its racks:
+    // ACRE2 attaches a rack's antennas only from the vehicle's AcreRacks entry or
+    // acre_api_fnc_addRackToVehicle's components, not from defaultComponents[] here, and finds a
+    // mounted radio's antenna through the rack
     class RACK_CLASS: EGVAR(common,rackBase) {
-        name = CSTRING(Station_DisplayName);
+        name = CSTRING(Rack_DisplayName);
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
             {"Radio", CONNECTOR_RUSR_RACK}
-        };
-        defaultComponents[] = {
-            {0, QGVAR(antenna)}
         };
         rusr_radios[] = {QUOTE(RADIO_CLASS)};
     };

@@ -16,6 +16,11 @@
             <Russian>Р-107</Russian>
             <German>R-107</German>
         </Key>
+        <Key ID="STR_rusr_r107_Rack_DisplayName">
+            <English>R-107 Rack</English>
+            <Russian>Стойка Р-107</Russian>
+            <German>R-107-Rack</German>
+        </Key>
         <Key ID="STR_rusr_r107_Station_DisplayName">
             <English>R-107 Radio Station</English>
             <Russian>Радиостанция Р-107 (развёрнутая)</Russian>

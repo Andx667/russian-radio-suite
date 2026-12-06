@@ -21,8 +21,9 @@ class CfgVehicles {
     };
 
     // ACRE2 creates one of these per rack in play, as for its own racks
+    // ACRE2's Racks menu shows "<rack name> (<this displayName>)", e.g. "Dash (AN/VRC-103)"
     class RACK_CLASS: ACRE_BaseRack {
-        displayName = CSTRING(Station_DisplayName);
+        displayName = CSTRING(Rack_DisplayName);
     };
     RUSR_RADIO_IDS(ACRE_RUSR_R107_RACK)
 
@@ -35,7 +36,7 @@ class CfgVehicles {
         model = QPATHTOF(data\rusr_r107_station.p3d);
         class AcreRacks {
             class Rack_1 {
-                displayName = CSTRING(Station_DisplayName);
+                displayName = CSTRING(DisplayName);
                 shortName = "R-107";
                 componentName = QUOTE(RACK_CLASS);
                 allowedPositions[] = {"external"};
