@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Fixed
 
-* R-107, R-105D - Fix the stations' Racks menu entry repeating the station name: it now reads e.g. "R-107 (R-107 Rack)", like ACRE2's "Dash (AN/VRC-103)" by Andx
+* R-107, R-105D - Fix the stations' Racks menu entry repeating the station name: it now reads e.g. "R-107 (R-107 Rack)", like ACRE2's "Dash (AN/VRC-103)" (#5) by Andx
 
 ## [1.0.1] - 2026-12-05
 
