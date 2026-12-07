@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Changed
+
+* Common - Change the radio stations and racks to transmit through ACRE2's vehicle antenna (2.7 m vehicle whip) instead of the radio's own whip, like M3TR Radio Suite's and ER-315 Radio's racks by Andx
+
 ### Fixed
 
 * R-107, R-105D - Fix the stations' Racks menu entry repeating the station name: it now reads e.g. "R-107 (R-107 Rack)", like ACRE2's "Dash (AN/VRC-103)" (#5) by Andx
