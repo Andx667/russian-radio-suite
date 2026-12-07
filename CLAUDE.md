@@ -4,9 +4,9 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 
 - **Prefix**: `rusr` (globals `rusr_<component>_*`, classnames `rusr_*`)
 - **ACRE2 radio classnames** start with `ACRE_RUSR_` (e.g. `ACRE_RUSR_R187P1`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `rusr_`.
-- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/russian-radio-suite/>)
+- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/russian-radio-suite/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
-- **Scope**: Russian radio models on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do.
+- **Scope**: Russian radio models on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do. Values follow the real radio (`docs/research.md`) where ACRE2 has a parameter for them.
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md`):
   - R-187P1 Azart: "R-187P1 Azart - Handheald Combat Radio" by Unreal Nick, CC BY 4.0 — Russian handheld
   - R-107: "sovet radio" by Protdj, CC BY 4.0 — Soviet VHF manpack
@@ -66,7 +66,7 @@ Follow the ACE3 coding guidelines: <https://ace3.acemod.org/wiki/development/cod
 - Macros (`GVAR`, `QGVAR`, `EGVAR`, `FUNC`, `EFUNC`, `QPATHTOF`) instead of hardcoded prefixed strings.
 - Every function has the ACE header (`Author`, description, `Arguments`, `Return Value`, `Example`, `Public`).
 - Typed `params` with defaults; `private` for every local; 4 spaces, no tabs.
-- User-facing text only via `stringtable.xml`.
+- User-facing text only via `stringtable.xml`. Exception: the radio's display texts (`CHANNEL`, `FREQUENCY`, page titles) copy the real radio's display and stay untranslated.
 - Guard clauses with `exitWith` — inside `if/then` it only exits that block.
 - CBA log macros instead of `diag_log`; no RPT spam in normal operation.
 
