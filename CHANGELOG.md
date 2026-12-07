@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-07
+
 ### Changed
 
 * Common - Change the radio stations and racks to transmit through ACRE2's vehicle antenna (2.7 m vehicle whip) instead of the radio's own whip, like M3TR Radio Suite's and ER-315 Radio's racks by Andx
