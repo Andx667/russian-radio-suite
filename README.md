@@ -25,7 +25,7 @@ __Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 A
 
 The project is entirely __open-source__ and any contributions are welcome.
 
-Website: <https://radio.andx.eu>
+Radio Matrix: <https://radio.andx.eu>
 Documentation: <https://andx667.github.io/russian-radio-suite/>
 Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3849568753>
 Discord: <https://discord.gg/ag4v6kxYAa>
