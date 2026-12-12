@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-12
+
 ### Added
 
 * R-123M - Add the R-123M as an ACRE2 vehicle radio (20-51.5 MHz, 20 W), with a radio window, a rack for vehicles and a radio station to place in Eden and Zeus (#8) by Andx
