@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="rusr">
     <Package name="r123m">
-        <Key ID="STR_rusr_r123m_Antenna_DisplayName">
-            <English>R-123M Whip Antenna</English>
-            <Russian>Штыревая антенна Р-123М</Russian>
-            <German>R-123M-Stabantenne</German>
-        </Key>
         <Key ID="STR_rusr_r123m_DescriptionShort">
             <English>Vehicle radio</English>
             <Russian>Танковая радиостанция</Russian>

@@ -4,16 +4,16 @@ The R-123M vehicle radio and its radio station, built on `rusr_common` (see its 
 
 ## Radio
 
-- `ACRE_RUSR_R123M` with its 512 ID classes and ACRE2 component; `rusr_r123m_item` is its ground holder.
+- `ACRE_RUSR_R123M` with its 512 ID classes and ACRE2 component.
 - Band 20-51.5 MHz, 20 W.
-- The real set is fixed in a vehicle. ACRE2 only puts inventory radios in racks, so it is also a backpack item, like ACRE2's AN/PRC-117F, and has a manpack whip for that case.
+- It is never carried: the real set is fixed in a vehicle. The item exists because ACRE2 needs one for the radio in a rack, but is hidden (`scope = 1`) from the arsenals, Eden and Zeus. So it has no ground item, whip or ground spike antenna.
 - It has a volume knob instead of a power switch: all the way down is off (`rusr_volumeIsPower`).
 - The preset selector has eight positions, one per channel. The real set has four preset frequencies.
 - The window picture is twice as wide as high. Common's `BOX_*` macros are for square pictures, so `RscRadioDialog.hpp` redefines `BOX_H` and `BOX_W`.
 
 ## Station and rack
 
-- `ACRE_RUSR_R123M_RACK` and `rusr_r123m_station`, as for the R-107. The set has no lid, so the station uses the radio's own model.
+- `ACRE_RUSR_R123M_RACK` and `rusr_r123m_station`, as for the R-107, but the radio can't be taken out (`rusr_radioFixed`, see common's README). The set has no lid, so the station uses the radio's own model.
 
 ## Model
 

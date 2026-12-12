@@ -55,9 +55,9 @@ Sources: [R-105D on Wikipedia](https://en.wikipedia.org/wiki/R-105D).
 | Transmit power | 20 W nominal | 20 W |
 | Modes | FM | FM |
 | Receiver | superheterodyne; no sensitivity figure found | SINAD -118 dBm, sensitivity -118 to -50 dBm (gameplay: like the R-107 and R-105D) |
-| Weight | 25 kg | backpack only when carried, like ACRE2's PRC-117F |
+| Weight | 25 kg | never carried: only in a vehicle rack or a radio station |
 | Size | 428 × 225 × 178 mm | model 428 × 211 × 189 mm (the download's proportions) |
-| Antenna | 4 m vehicle whip | in a station or vehicle rack ACRE2's 2.7 m vehicle whip; when carried, which the real set isn't, a 1.5 m whip with the gain of ACRE2's AT-271 |
+| Antenna | 4 m vehicle whip | ACRE2's 2.7 m vehicle whip |
 | Power supply | the vehicle's 26 V | none: ACRE2's radios need no power |
 
 Sources: [R-123 on Wikipedia](https://en.wikipedia.org/wiki/R-123), [exmilitaryradio: R-123M](https://exmilitaryradio.blogspot.com/2020/05/radio-station-r-123m-magnolia-m.html), [greenradio.de: R-123](https://greenradio.de/e_r123.htm).

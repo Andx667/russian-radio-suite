@@ -7,9 +7,9 @@ class CfgPatches {
         author = AUTHOR;
         url = "https://github.com/Andx667/russian-radio-suite";
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"rusr_common", "A3_Weapons_F"};
-        units[] = {QGVAR(item), QGVAR(station)};
-        weapons[] = {QUOTE(RADIO_CLASS)};
+        requiredAddons[] = {"rusr_common"};
+        units[] = {QGVAR(station)};
+        weapons[] = {};
         VERSION_CONFIG;
     };
 };
