@@ -49,6 +49,7 @@ TEXTURE_SETS = {
     "rusr_r105_panel": ("r105", "r105_panel", 1024),
     "rusr_r105_body": ("r105", "r105_body", 512),
     "rusr_r105_plate": ("r105", "r105_plate", 512),
+    "rusr_r123m": ("r123m", "r123m_main"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -87,7 +88,8 @@ PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 # picture; gui_layout.hpp gets their region (e.g. the M3TR's battery quick change button).
 # gui_only: the entry only builds a radio window (no textures, model or icon). Each knob
 # is its source objects (name prefixes) and one angle per position, in degrees about the
-# knob's vertical axis, anticlockwise seen from above, relative to the modelled position. The
+# knob's vertical axis, anticlockwise seen from above, relative to the modelled position. "hub"
+# [x, y, z] gives the point the axis goes through for knobs whose centre isn't their middle. The
 # index of a position is the state the radio window shows it for (common renderGui):
 # channel = channel index, volume = volume / 0.2, power = 0 off / 1 on. The display region is
 # found in the render (the lit LCD).
@@ -119,6 +121,10 @@ R187P1_OBJECTS = ("body", "keypad", "display", "connector", "antenna", "knob")
 CHANNEL_ANGLES = [-45 * i for i in range(8)]
 R107_OBJECTS = ("case", "details", "dial", "knob_channel", "knob_volume")
 R105_OBJECTS = ("case", "panel", "body", "dial", "knob_channel", "knob_volume")
+# The R-123M, a vehicle radio: no lid, so one model is both the station and the inventory picture.
+# The knobs other than the preset selector (knob_channel) and the volume stay as modelled.
+R123M_OBJECTS = ("case", "dial", "preset_cover", "screws", "knob_antenna", "knob_deviation", "knob_frequency",
+                 "knob_mode", "knob_tuning", "knob_channel", "knob_volume")
 
 
 def manpack_gui(entity, objects, power_on, light=None):
@@ -210,6 +216,32 @@ MODELS = {
         "parts": [["r105", [0, 0, 0], 0, [*R105_OBJECTS, "lid_open", "plate_open"]]],
         "icon": False,
     },
+    # R-123M: 25 kg. The front is twice as wide as high, so it has a wide window picture.
+    "r123m": {
+        "component": "r123m",
+        "materials": {"r123m_main": "rusr_r123m"},
+        "mass": 25,
+        "parts": [["r123m", [0, 0, 0], 0, list(R123M_OBJECTS)]],
+        "gui": {
+            "size": [2048, 1024],
+            # Sun from the front: the panel is bare metal, which the default sun from above bleaches
+            "light": [0.3, 1, 0.6],
+            "parts": [["r123m", [0, 0, 0], 0, list(R123M_OBJECTS)]],
+            # Straight from the front: the knobs sit in recesses
+            "view": [0, 1, 0],
+            "knob_axis": [0, 1, 0],
+            "knobs": {
+                # The broad blade points at the position, modelled to the upper right. Channel 1 is
+                # on the left, where the plate's "fixed frequencies" begin; then clockwise, a full turn.
+                "channel": {"objects": ["knob_channel"], "hub": [-0.0794, 0.08, 0.0548],
+                            "angles": [-230 - 45 * i for i in range(8)]},
+                # Modelled pointing to the upper left; from the lower left (off) clockwise
+                "volume": {"objects": ["knob_volume"], "hub": [0.1683, 0.085, 0.1261],
+                           "angles": [90 - 50 * i for i in range(6)]},
+            },
+            "buttons": {"display": ["dial"]},
+        },
+    },
 }
 
 STEPS = ("textures", "model", "icon", "gui")
@@ -276,7 +308,9 @@ def build_textures(name, src, max_size, data, tmp):
         spec_level = np.clip((0.08 + 0.35 * metal) * (0.35 + 0.65 * gloss), 0, 1)
         white = np.full(gloss.shape, 255, np.uint8)
         images["smdi"] = np.dstack((white, (spec_level * 255).astype(np.uint8), (gloss * 255).astype(np.uint8)))
-        images["as"] = np.dstack((white, ao, white))
+        # The R-123M's download repeats the metalness in R: no AO there, so build_rvmat's stand-in
+        if not np.array_equal(mr[:, :, 0], mr[:, :, 2]):
+            images["as"] = np.dstack((white, ao, white))
     for kind, pixels in images.items():
         png = os.path.join(tmp, f"{name}_{kind}.png")
         Image.fromarray(pixels, "RGB").save(png)

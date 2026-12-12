@@ -87,13 +87,15 @@ class CfgAcreComponents {
     // antenna are ACRE2's rack functions, as its own racks use them; checking and mounting a radio
     // is ours. A rack inherits this and sets its name, connectors[] ({"Antenna", ...},
     // {"Radio", CONNECTOR_RUSR_RACK}), its antenna in defaultComponents[] and:
-    //   rusr_radios[] - the radios it takes (classnames)
+    //   rusr_radios[]   - the radios it takes (classnames)
+    //   rusr_radioFixed - 1 if its radio can't be taken out, whatever the vehicle's rack entry says
     class GVAR(rackBase0): ACRE_BaseRack {
         class Interfaces;
     };
 
     class GVAR(rackBase): GVAR(rackBase0) {
         rusr_radios[] = {};
+        rusr_radioFixed = 0;
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRackInterface";

@@ -46,3 +46,18 @@ Sources: [Royal Signals Wireless Set No. 19 Group: Russian radios](https://www.r
 | Power supply | batteries | none: ACRE2's radios have no batteries |
 
 Sources: [R-105D on Wikipedia](https://en.wikipedia.org/wiki/R-105D).
+
+## R-123M
+
+| | Real radio | In the mod |
+| --- | --- | --- |
+| Band | 20-51.5 MHz in two sub-bands (20-35.75 and 35.75-51.5 MHz), 25 kHz steps, four fixed frequencies | 20-51.5 MHz; the 8 channels of the preset, stepped with the preset selector |
+| Transmit power | 20 W nominal | 20 W |
+| Modes | FM | FM |
+| Receiver | superheterodyne; no sensitivity figure found | SINAD -118 dBm, sensitivity -118 to -50 dBm (gameplay: like the R-107 and R-105D) |
+| Weight | 25 kg | never carried: only in a vehicle rack or a radio station |
+| Size | 428 × 225 × 178 mm | model 428 × 211 × 189 mm (the download's proportions) |
+| Antenna | 4 m vehicle whip | ACRE2's 2.7 m vehicle whip |
+| Power supply | the vehicle's 26 V | none: ACRE2's radios need no power |
+
+Sources: [R-123 on Wikipedia](https://en.wikipedia.org/wiki/R-123), [exmilitaryradio: R-123M](https://exmilitaryradio.blogspot.com/2020/05/radio-station-r-123m-magnolia-m.html), [greenradio.de: R-123](https://greenradio.de/e_r123.htm).

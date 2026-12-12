@@ -396,11 +396,12 @@ def render(obj, path, view, roll=0, size=512, extra=(), light=None):
     return project
 
 
-def knob_turn(objects, angle):
-    # Turning a knob about its own axis through its centre. gui_knob_axis is the axis in world
-    # space (default up); the angle is anticlockwise looking down that axis.
+def knob_turn(objects, angle, hub=None):
+    # Turning a knob about its own axis through its centre, or through hub where the knob isn't
+    # symmetric (the R-123M's blades). gui_knob_axis is the axis in world space (default up); the
+    # angle is anticlockwise looking down that axis.
     points = [v.co for obj in objects for v in obj.data.vertices]
-    centre = Vector([(min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3)])
+    centre = Vector([(min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3)]) if hub is None else Vector(hub)
     axis = Vector(job.get("gui_knob_axis", (0, 0, 1)))
     return Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle), 4, axis) @ Matrix.Translation(-centre)
 
@@ -411,7 +412,7 @@ def knob_poses(knob):
     spec = job["gui_knobs"][knob]
     if "offsets" in spec:
         return [Matrix.Translation(offset) for offset in spec["offsets"]]
-    return [knob_turn(knob_objects[knob], angle) for angle in spec["angles"]]
+    return [knob_turn(knob_objects[knob], angle, spec.get("hub")) for angle in spec["angles"]]
 
 
 def render_gui(obj, path):
