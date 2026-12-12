@@ -21,7 +21,7 @@
 
 __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction and the radio stations' racks.
 
-__Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld and the R-107 and R-105D manpacks. It works with ACRE2's own features and doesn't add new ones.
+__Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld, the R-107 and R-105D manpacks and the R-123M vehicle radio. It works with ACRE2's own features and doesn't add new ones.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
@@ -34,10 +34,11 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 
 - R-187P1 Azart handheld (27-520 MHz, 4 W) as an ACRE2 radio, with a radio window like the real radio's: all 18 keys clickable, volume knob and colour screen
 - R-107 (20-52 MHz) and R-105D (36-46.1 MHz) manpacks, 1 W, as ACRE2 manpacks like the AN/PRC-77, with their frequency-setting knob and power switch in the radio window
-- Radio stations: the R-107 and R-105D standing on the ground with the radio in an ACRE2 rack, for Eden and Zeus (used through ACE3's interaction menu); the racks also fit vehicles
+- R-123M (20-51.5 MHz) vehicle radio, 20 W, with its preset selector, volume knob and frequency window in the radio window
+- Radio stations: the R-107, R-105D and R-123M standing on the ground with the radio in an ACRE2 rack, for Eden and Zeus (used through ACE3's interaction menu); the racks also fit vehicles
 - R-187P1 radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
-- All three radios connect to ACRE2's ground spike antenna, like ACRE2's handhelds and AN/PRC-77
+- All radios connect to ACRE2's ground spike antenna, like ACRE2's handhelds and AN/PRC-77
 - Inventory items and placeable items for Eden and Zeus
 
 ## Contributing
@@ -49,6 +50,7 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 - R-187P1 Azart: [R-187P1 Azart - Handheald Combat Radio](https://sketchfab.com/3d-models/r-187p1-azart-handheald-combat-radio-70225bd7152645f689593ac423bbbf6b) by Unreal Nick, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - R-107: [sovet radio](https://sketchfab.com/3d-models/sovet-radio-f162a09363f949b6b46d10ef53e78acf) by Protdj, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - R-105D: [r-105](https://sketchfab.com/3d-models/r-105-7578495be5474dd99ccdc4495453274d) by ya.babuin777, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- R-123M: [R- 123M | BTR- 70 Radiostation](https://sketchfab.com/3d-models/none-28cce6edcb134438b884afb2dc5c5f76) by CATholic, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - The shared radio code and model pipeline are based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite)
 
 ## License

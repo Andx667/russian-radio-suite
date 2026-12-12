@@ -1,0 +1,20 @@
+#include "script_component.hpp"
+#include "\z\rusr\addons\main\script_radio_ids.hpp"
+
+class CfgPatches {
+    class ADDON {
+        name = COMPONENT_NAME;
+        author = AUTHOR;
+        url = "https://github.com/Andx667/russian-radio-suite";
+        requiredVersion = REQUIRED_VERSION;
+        requiredAddons[] = {"rusr_common", "A3_Weapons_F"};
+        units[] = {QGVAR(item), QGVAR(station)};
+        weapons[] = {QUOTE(RADIO_CLASS)};
+        VERSION_CONFIG;
+    };
+};
+
+#include "CfgAcreComponents.hpp"
+#include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"
+#include "RscRadioDialog.hpp"

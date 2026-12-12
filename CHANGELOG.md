@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* R-123M - Add the R-123M vehicle radio as an ACRE2 radio (20-51.5 MHz, 20 W, preset selector and volume knob in the radio window, ground spike antenna), a placeable R-123M radio station and a rack for vehicles by Andx
+
 ## [1.0.2] - 2026-12-07
 
 ### Changed
