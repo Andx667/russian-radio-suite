@@ -14,6 +14,10 @@ class CfgAcreComponents {
     //   rusr_volumeIsPower   - 1 if turning the volume to zero switches the radio off
     //   rusr_powerSwitch     - 1 if the volume knob is a power switch instead: a click switches
     //                          the radio on or off, the volume stays as it is
+    //   rusr_battery         - its battery item (CfgMagazines, count = 100: the charge in percent),
+    //                          "" for a radio without (default), which ignores batteries
+    //   rusr_batteryLife     - hours a full battery lasts switched on (default for its setting)
+    //   rusr_batteryTransmitFactor - how many times faster transmitting drains the battery
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         rusr_isRadio = 1;
@@ -24,6 +28,9 @@ class CfgAcreComponents {
         rusr_volumeIsPower = 0;
         rusr_powerSwitch = 0;
         rusr_knobImages = "";
+        rusr_battery = "";
+        rusr_batteryLife = 12;
+        rusr_batteryTransmitFactor = 5;
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRadioInterface";
@@ -115,10 +122,11 @@ class CfgAcreComponents {
                 initializeComponent = QFUNC(rackInitialize);
 
                 attachComponent = "acre_sys_rack_fnc_attachComponent";
-                // ACRE2's rack code detaches the radio itself; empty entries skip the rack-specific
-                // calls instead of logging a "not defined" warning on every unmount
+                // ACRE2's rack code detaches the radio itself; an empty entry skips the rack-specific
+                // call instead of logging a "not defined" warning on every unmount
                 detachComponent = "";
-                unmountRadio = "";
+                // Puts the radio back on its battery
+                unmountRadio = QFUNC(rackUnmountRadio);
                 mountableRadio = QFUNC(rackMountableRadio);
                 mountRadio = QFUNC(rackMountRadio);
             };

@@ -25,6 +25,11 @@ class CfgAcreComponents {
         };
 
         rusr_dialog = QGVAR(RadioDialog);
+        rusr_battery = QGVAR(battery);
+        // Battery life in hours while switched on (two KNP-20: 12 h on standby with 5 % transmitting (greenradio.de));
+        // transmitting drains this many times faster
+        rusr_batteryLife = 12;
+        rusr_batteryTransmitFactor = 5;
         rusr_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         rusr_transmitPower = 1000;
         rusr_frequencyMin = 20;

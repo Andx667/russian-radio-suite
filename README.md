@@ -21,7 +21,7 @@
 
 __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction and the racks of vehicles and radio stations.
 
-__Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld, the R-107 and R-105D manpacks and the R-123M vehicle radio. It works with ACRE2's own features and doesn't add new ones.
+__Russian Radio Suite__ (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld, the R-107 and R-105D manpacks and the R-123M vehicle radio. It works with ACRE2's own features, plus optional batteries (off by default).
 
 The project is entirely __open-source__ and any contributions are welcome.
 

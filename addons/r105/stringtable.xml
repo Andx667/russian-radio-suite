@@ -6,6 +6,16 @@
             <Russian>Штыревая антенна Р-105Д</Russian>
             <German>R-105D-Stabantenne</German>
         </Key>
+        <Key ID="STR_rusr_r105_Battery_DescriptionShort">
+            <English>Pair of rechargeable batteries for the R-105D</English>
+            <Russian>Пара аккумуляторных батарей для Р-105Д</Russian>
+            <German>Akkupaar für das R-105D</German>
+        </Key>
+        <Key ID="STR_rusr_r105_Battery_DisplayName">
+            <English>R-105D Batteries (2 × 2NKN-24)</English>
+            <Russian>Аккумуляторы Р-105Д (2 × 2НКН-24)</Russian>
+            <German>R-105D-Akkus (2 × 2NKN-24)</German>
+        </Key>
         <Key ID="STR_rusr_r105_DescriptionShort">
             <English>Manpack radio</English>
             <Russian>Ранцевая радиостанция</Russian>

@@ -25,6 +25,11 @@ class CfgAcreComponents {
         };
 
         rusr_dialog = QGVAR(RadioDialog);
+        rusr_battery = QGVAR(battery);
+        // Battery life in hours while switched on (two 2NKN-24: 12-17.5 h at 3:1 receive to transmit (Wikipedia));
+        // transmitting drains this many times faster
+        rusr_batteryLife = 12;
+        rusr_batteryTransmitFactor = 5;
         rusr_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         rusr_transmitPower = 1000;
         rusr_frequencyMin = 36;

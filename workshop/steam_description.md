@@ -1,6 +1,6 @@
 # Russian Radio Suite
 
-**Russian Radio Suite** (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld, the R-107 and R-105D manpacks and the R-123M vehicle radio. It works with ACRE2's own features and doesn't add new ones.
+**Russian Radio Suite** (RUSR) adds Russian radio models to ACRE2: the R-187P1 Azart handheld, the R-107 and R-105D manpacks and the R-123M vehicle radio. It works with ACRE2's own features, plus optional batteries (off by default).
 
 # Requirements
 
@@ -17,6 +17,7 @@
 - R-187P1 radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - The R-187P1, R-107 and R-105D connect to ACRE2's ground spike antenna, like ACRE2's handhelds and AN/PRC-77
+- Optional batteries for the R-187P1, R-107 and R-105D that drain while the radio is on, swapped in the radio window or with ACE3, off by default (CBA settings); radio stations and vehicle racks power and charge their radios
 - Inventory items and placeable items for Eden and Zeus
 
 How to use the radios and set up missions: [Documentation](https://andx667.github.io/russian-radio-suite/)
