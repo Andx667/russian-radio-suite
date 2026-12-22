@@ -39,6 +39,9 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `r187p1.blend` | R-187P1 handheld with its stub antenna | 6 | 5,854 | 0.071 × 0.035 × 0.267 |
 | `r107.blend` | R-107 manpack, lid closed and open, no antenna | 7 | 16,549 (lid closed) | 0.219 × 0.404 × 0.329 (lid closed) |
 | `r105.blend` | R-105D manpack, lid closed and open, no antenna | 10 | 21,536 (lid closed) | 0.195 × 0.435 × 0.295 (lid closed) |
+| `r187p1_battery.blend` | stand-in AB-8 battery for the R-187P1, made for the mod (boxes, plain colours, no textures) | 2 | 66 | 0.071 × 0.035 × 0.072 |
+| `r107_battery.blend` | stand-in pair of KNP-20 cells for the R-107, made for the mod (as `r187p1_battery`) | 2 | 216 | 0.115 × 0.055 × 0.162 |
+| `r105_battery.blend` | stand-in pair of 2NKN-24 batteries for the R-105D, made for the mod (as `r187p1_battery`) | 2 | 324 | 0.090 × 0.093 × 0.172 |
 | `r123m.blend` | R-123M vehicle radio, no antenna | 11 | 10,224 | 0.428 × 0.189 × 0.211 |
 
 ### R-187P1

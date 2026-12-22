@@ -6,6 +6,16 @@
             <Russian>Штыревая антенна Р-107</Russian>
             <German>R-107-Stabantenne</German>
         </Key>
+        <Key ID="STR_rusr_r107_Battery_DescriptionShort">
+            <English>Pair of rechargeable cells for the R-107</English>
+            <Russian>Пара аккумуляторов для Р-107</Russian>
+            <German>Akkupaar für das R-107</German>
+        </Key>
+        <Key ID="STR_rusr_r107_Battery_DisplayName">
+            <English>R-107 Batteries (2 × KNP-20)</English>
+            <Russian>Аккумуляторы Р-107 (2 × КНП-20)</Russian>
+            <German>R-107-Akkus (2 × KNP-20)</German>
+        </Key>
         <Key ID="STR_rusr_r107_DescriptionShort">
             <English>Manpack radio</English>
             <Russian>Ранцевая радиостанция</Russian>

@@ -6,7 +6,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 - **ACRE2 radio classnames** start with `ACRE_RUSR_` (e.g. `ACRE_RUSR_R187P1`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `rusr_`.
 - **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/russian-radio-suite/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
-- **Scope**: Russian radio models on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do. Values follow the real radio (`docs/research.md`) where ACRE2 has a parameter for them.
+- **Scope**: Russian radio models on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do, except optional batteries (off by default, added on players' request, ported from M3TR Radio Suite through Western Radio Suite). Values follow the real radio (`docs/research.md`) where ACRE2 has a parameter for them.
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md`):
   - R-187P1 Azart: "R-187P1 Azart - Handheald Combat Radio" by Unreal Nick, CC BY 4.0 — Russian handheld
   - R-107: "sovet radio" by Protdj, CC BY 4.0 — Soviet VHF manpack

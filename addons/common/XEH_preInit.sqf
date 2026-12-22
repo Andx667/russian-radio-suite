@@ -14,11 +14,22 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
     [configName _x, getNumber (_x >> "rusr_transmitPower")] call FUNC(registerPresets);
 } forEach GVAR(radioClasses);
 
+#include "initSettings.inc.sqf"
+
+// A transmission's extra battery drain, stored on the machine of the radio's holder (handlePTTUp)
+[QGVAR(transmitDrain), {
+    params ["_radioId", "_extra"];
+    [_radioId, _extra] call FUNC(updateBattery);
+}] call CBA_fnc_addEventHandler;
+
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
+    GVAR(batteryAnimating) = false;
     GVAR(lcdControls) = [];
-    // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
-    GVAR(menuOrder) = ["home", "channel", "frequency", "tone", "audio", "antenna", "link"];
+    // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio, and
+    // the open radio's list (GVAR(menuOrder), openGui) leaves out BAT for radios without a battery
+    GVAR(allMenuPages) = ["home", "channel", "frequency", "tone", "audio", "antenna", "battery", "link"];
+    GVAR(menuOrder) = GVAR(allMenuPages);
     GVAR(menuPages) = createHashMapFromArray [
         ["home", FUNC(menuHome)],
         ["channel", FUNC(menuChannel)],
@@ -26,6 +37,7 @@ if (hasInterface) then {
         ["tone", FUNC(menuTone)],
         ["audio", FUNC(menuAudio)],
         ["antenna", FUNC(menuAntenna)],
+        ["battery", FUNC(menuBattery)],
         ["link", FUNC(menuLink)]
     ];
     GVAR(menuPage) = "home";

@@ -23,6 +23,11 @@ class CfgAcreComponents {
         };
 
         rusr_dialog = QGVAR(RadioDialog);
+        rusr_battery = QGVAR(battery);
+        // Battery life in hours while switched on (AB-8 Li-ion, 6-12 h: an estimate, see docs/research.md);
+        // transmitting drains this many times faster
+        rusr_batteryLife = 12;
+        rusr_batteryTransmitFactor = 5;
         rusr_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         // Up to 4 W (by default the real radio sends with half and needs PTT pressed twice for full
         // power; here it always sends with 4 W)

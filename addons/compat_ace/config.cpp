@@ -6,13 +6,15 @@ class CfgPatches {
         author = AUTHOR;
         url = "https://github.com/Andx667/russian-radio-suite";
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"rusr_common", "ace_interaction"};
+        requiredAddons[] = {"rusr_common", "ace_interact_menu", "ace_interaction"};
         skipWhenMissingDependencies = 1;
         units[] = {};
         weapons[] = {};
         VERSION_CONFIG;
     };
 };
+
+#include "CfgEventHandlers.hpp"
 
 class CfgVehicles {
     class ThingX;

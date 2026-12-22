@@ -11,7 +11,7 @@ What the real radios can do, as the basis for their ACRE2 values. Where the mod 
 | Modes | analogue AM/FM and SSB, digital (TETRA), frequency hopping, encryption on VHF and UHF | FM only |
 | Weight | 466 g without battery and antenna | |
 | Antenna | three swappable antennas on a TNC connector | the stub antenna, fixed (0.06 m, gain of ACRE2's SEM 52 short antenna) |
-| Battery | АБ-8 Li-ion, 6-12 hours (*Estimate*: no source found) | none: ACRE2's radios have no batteries |
+| Battery | АБ-8 Li-ion, 6-12 hours (*Estimate*: no source found) | 12 hours (batteries off by default) |
 | Receiver | | SINAD -116 dBm, sensitivity -116 to -50 dBm (gameplay: in the range of ACRE2's handhelds) |
 | Not in ACRE2 | AM, SSB, digital modes, frequency hopping, encryption, GPS/GLONASS | left out |
 
@@ -27,10 +27,10 @@ Sources: [R-187 Azart on Wikipedia](https://en.wikipedia.org/wiki/R-187_Azart), 
 | Weight | 16.9 kg | backpack only, like ACRE2's PRC-77 |
 | Size | 375 × 270 × 185 mm | model about 405 × 220 × 330 mm (the download's proportions) |
 | Antenna | 1.5 m whip or a long-wire antenna | a fixed 1.5 m whip with the gain of ACRE2's AT-271 (the PRC-77's); in a station or vehicle rack ACRE2's vehicle whip |
-| Power supply | two KNP-20 2.4 V rechargeable batteries | none: ACRE2's radios have no batteries |
+| Power supply | two KNP-20 2.4 V rechargeable batteries; 12 hours on standby with 5 % transmitting | 12 hours (batteries off by default); vehicle power in the station and racks |
 | Receiver | | SINAD -118 dBm, sensitivity -118 to -50 dBm (gameplay: like ACRE2's VHF manpacks) |
 
-Sources: [Royal Signals Wireless Set No. 19 Group: Russian radios](https://www.royalsignals.org.uk/Russian/index.html), [greenradio.de: R-107](https://greenradio.de/e_r107.htm), [Radiomuseum: R-107](https://radiomuseum.org/r/b_8865_r_107.html).
+Sources: [Royal Signals Wireless Set No. 19 Group: Russian radios](https://www.royalsignals.org.uk/Russian/index.html), [greenradio.de: R-107](https://greenradio.de/e_r107.htm), [Radiomuseum: R-107](https://radiomuseum.org/r/b_8865_r_107.html), [Feldfunker LA7SNA: R-107](https://feldfunker-la7sna.com/r-107.htm).
 
 ## R-105D
 
@@ -43,7 +43,7 @@ Sources: [Royal Signals Wireless Set No. 19 Group: Russian radios](https://www.r
 | Weight | about 21 kg (*Estimate*: no source found) | backpack only, like ACRE2's PRC-77 |
 | Antenna | whip or beam antenna | a fixed 1.5 m whip with the gain of ACRE2's AT-271 (the PRC-77's); in a station or vehicle rack ACRE2's vehicle whip |
 | Service | Soviet motor rifle and tank troops from 1952, replaced by the R-105M in 1967 | |
-| Power supply | batteries | none: ACRE2's radios have no batteries |
+| Power supply | two 2NKN-24 or 2KN-32 nickel-cadmium batteries (4.8 V); 12-17.5 hours at 3:1 receive to transmit, by battery type | 12 hours (batteries off by default); vehicle power in the station and racks |
 
 Sources: [R-105D on Wikipedia](https://en.wikipedia.org/wiki/R-105D).
 
@@ -58,6 +58,6 @@ Sources: [R-105D on Wikipedia](https://en.wikipedia.org/wiki/R-105D).
 | Weight | 25 kg | never carried: only in a vehicle rack or a radio station |
 | Size | 428 × 225 × 178 mm | model 428 × 211 × 189 mm (the download's proportions) |
 | Antenna | 4 m vehicle whip | ACRE2's 2.7 m vehicle whip |
-| Power supply | the vehicle's 26 V | none: ACRE2's radios need no power |
+| Power supply | the vehicle's 26 V | none: no battery, never runs empty |
 
 Sources: [R-123 on Wikipedia](https://en.wikipedia.org/wiki/R-123), [exmilitaryradio: R-123M](https://exmilitaryradio.blogspot.com/2020/05/radio-station-r-123m-magnolia-m.html), [greenradio.de: R-123](https://greenradio.de/e_r123.htm).

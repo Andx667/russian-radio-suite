@@ -50,6 +50,11 @@ TEXTURE_SETS = {
     "rusr_r105_body": ("r105", "r105_body", 512),
     "rusr_r105_plate": ("r105", "r105_plate", 512),
     "rusr_r123m": ("r123m", "r123m_main"),
+    # Stand-in batteries (assets/entities/<radio>_battery.blend), plain colours
+    "rusr_r187p1_battery": ("r187p1", "#(argb,8,8,3)color(0.08,0.1,0.06,1,CO)"),
+    "rusr_r187p1_contacts": ("r187p1", "#(argb,8,8,3)color(0.8,0.6,0.2,1,CO)"),
+    "rusr_cell": ("r107", "#(argb,8,8,3)color(0.1,0.1,0.1,1,CO)"),
+    "rusr_cell_terminals": ("r107", "#(argb,8,8,3)color(0.7,0.55,0.25,1,CO)"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -180,6 +185,15 @@ MODELS = {
             "buttons": {"display": ["display"]},
         },
     },
+    # Stand-in AB-8 battery pack, as wide and deep as the radio: the battery isn't a part of its model
+    "r187p1_battery": {
+        "component": "r187p1",
+        "materials": {"r187p1_battery": "rusr_r187p1_battery", "r187p1_battery_contacts": "rusr_r187p1_contacts"},
+        "mass": 0.2,
+        "parts": [["r187p1_battery", [0, 0, 0], 0]],
+        "recenter": True,
+        "icon_view": [0.6, 1, 0.8],
+    },
     # R-107: 16.9 kg; the power switch (bottom right) modelled at off, a quarter turn is on
     "r107": {
         "component": "r107",
@@ -195,6 +209,15 @@ MODELS = {
         "mass": 17,
         "parts": [["r107", [0, 0, 0], 0, [*R107_OBJECTS, "lid_open"]]],
         "icon": False,
+    },
+    # Stand-in pair of KNP-20 cells (the radio's power supply): not a part of its model
+    "r107_battery": {
+        "component": "r107",
+        "materials": {"r107_battery": "rusr_cell", "r107_battery_contacts": "rusr_cell_terminals"},
+        "mass": 2.0,
+        "parts": [["r107_battery", [0, 0, 0], 0]],
+        "recenter": True,
+        "icon_view": [0.6, 1, 0.8],
     },
     # R-105D: about 21 kg; the power switch (top left) modelled at off (pointing up to "Выкл."),
     # half a turn points down to "Вкл."
@@ -215,6 +238,15 @@ MODELS = {
         "mass": 21,
         "parts": [["r105", [0, 0, 0], 0, [*R105_OBJECTS, "lid_open", "plate_open"]]],
         "icon": False,
+    },
+    # Stand-in pair of 2NKN-24 cells (the radio's power supply): not a part of its model
+    "r105_battery": {
+        "component": "r105",
+        "materials": {"r105_battery": "rusr_cell", "r105_battery_contacts": "rusr_cell_terminals"},
+        "mass": 2.5,
+        "parts": [["r105_battery", [0, 0, 0], 0]],
+        "recenter": True,
+        "icon_view": [0.6, 1, 0.8],
     },
     # R-123M: 25 kg. The front is twice as wide as high, so it has a wide window picture.
     "r123m": {

@@ -26,12 +26,14 @@ private _guiConfig = [_radioId] call FUNC(getRadioConfig);
 
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
+// The radio's menu pages: the BAT page only for radios with a battery
+GVAR(menuOrder) = [GVAR(allMenuPages), GVAR(allMenuPages) - ["battery"]] select (getText (_guiConfig >> "rusr_battery") == "");
 GVAR(menuPage) = "home";
 GVAR(menuInput) = "";
 GVAR(menuMessage) = "";
 GVAR(lcdControls) = [];
 createDialog getText (_guiConfig >> "rusr_dialog");
-// Keep the LCD current (reception, transmission) while the dialog is open
+// Keep the LCD current (reception, transmission, battery) while the dialog is open
 [{
     if (isNull findDisplay IDD_RADIO) exitWith {[_this select 1] call CBA_fnc_removePerFrameHandler};
     [] call FUNC(renderGui);
