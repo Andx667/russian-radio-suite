@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Added
 
 * Common - Add optional radio batteries for the R-187P1, R-107 and R-105D, off by default: they drain while a radio is on, an empty radio switches off, and they are swapped with a battery button in the radio window or with ACE3; racks and radio stations power their radio and charge its battery (#10) by Andx
