@@ -22,6 +22,8 @@ if (isNull _display) exitWith {};
 
 private _radioId = GVAR(currentRadioId);
 private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
+// The power switch's position: on with an empty battery, while the radio itself is off
+private _switchedOn = ([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) == 1;
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
 
@@ -72,11 +74,11 @@ if (!isNull _batteryButton) then {
     if !(GVAR(batteryAnimating)) then {
         (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
     };
-    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    private _clickable = GVAR(batteries) && {_radioId in ([acre_player] call FUNC(getCarriedRadios))};
     _batteryButton ctrlShow _clickable;
     if (!_clickable) exitWith {};
     private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "rusr_battery");
-    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _counts = ((magazinesAmmo acre_player) select {(_x select 0) == _battery}) apply {_x select 1};
     private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "rusr_dialog") >> "rusr_batteryButton") == "slot";
     _batteryButton ctrlSetTooltip (switch (true) do {
         case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
@@ -89,7 +91,7 @@ if (!isNull _batteryButton) then {
 // knobs a radio doesn't have.
 private _knobImages = getText (GVAR(currentGuiConfig) >> "rusr_knobImages");
 if (_knobImages != "") then {
-    private _volumePosition = [round (_volume / VOLUME_STEP), parseNumber _on] select (getNumber (GVAR(currentGuiConfig) >> "rusr_powerSwitch") == 1);
+    private _volumePosition = [round (_volume / VOLUME_STEP), parseNumber _switchedOn] select (getNumber (GVAR(currentGuiConfig) >> "rusr_powerSwitch") == 1);
     {
         _x params ["_idc", "_knob", "_position"];
         (_display displayCtrl _idc) ctrlSetText format [_knobImages, _knob, _position];
