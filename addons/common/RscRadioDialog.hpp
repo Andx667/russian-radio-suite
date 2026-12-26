@@ -53,7 +53,7 @@ class GVAR(Knob): RscButton {
 class GVAR(KeyArea): GVAR(Knob) {
     idc = IDC_KEYS;
     colorBackgroundActive[] = {0, 0, 0, 0};
-    onMouseButtonUp = QUOTE(_this call FUNC(onKey));
+    onMouseButtonUp = QUOTE(call FUNC(onKey));
 };
 // Darkens a key while it is pressed (moved there and faded by onKey)
 class GVAR(KeyPressed): RscText {
@@ -80,6 +80,6 @@ class GVAR(RadioDialog) {
     // without one puts the fullest spare in; "swap" puts the fullest spare in, swapping the
     // battery in it
     rusr_batteryButton = "";
-    onLoad = QUOTE(_this call FUNC(renderGui));
+    onLoad = QUOTE(call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };
